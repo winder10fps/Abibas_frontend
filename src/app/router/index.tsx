@@ -7,6 +7,7 @@ import { LoginPage } from "@/pages/login";
 import { RegisterPage } from "@/pages/register";
 import { VerifyPage } from "@/pages/verify";
 import { ForgotPasswordPage } from "@/pages/forgot-password";
+import { ResetPasswordPage } from "@/pages/reset-password";
 
 
 const router = createBrowserRouter([
@@ -37,6 +38,10 @@ const router = createBrowserRouter([
       {
         path: '/forgot-password',
         element: <ForgotPasswordPage />
+      },
+      {
+        path: '/reset-password',
+        element: <ResetPasswordPage />
       }
     ]
   }

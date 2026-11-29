@@ -1,6 +1,5 @@
 import { LoginForm } from "@/features/auth-by-login"
 import { AuthLayout, CustomLink, Text } from "@/shared/ui"
-import './LoginPage.css'
 import { Navigate } from "react-router-dom"
 import { useAuth } from "@/entities/session"
 
@@ -11,7 +10,7 @@ export const LoginPage = () => {
   }
 
   return (
-    <div className="login-page">
+    <div className="auth-page">
       <AuthLayout
         heading="ДОБРО ПОЖАЛОВАТЬ."
         subheading="ВХОД"

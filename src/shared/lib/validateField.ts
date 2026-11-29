@@ -1,6 +1,7 @@
 export type FieldType =
   | 'email'
   | 'password'
+  | 'confirmPassword'
   | 'name'
   | 'phone'
   | 'cardNumber'
@@ -8,7 +9,11 @@ export type FieldType =
   | 'cvv'
   | 'checkbox'
 
-export const validateField = (type: FieldType, value: string | boolean): string | undefined => {
+export const validateField = (
+  type: FieldType,
+  value: string | boolean,
+  compareValue?: string
+): string | undefined => {
   if (type === 'checkbox') {
     return value ? undefined : 'Необходимо принять условия'
   }
@@ -28,6 +33,12 @@ export const validateField = (type: FieldType, value: string | boolean): string 
     case 'password': {
       if (!strValue) return 'Введите пароль'
       if (strValue.length < 8) return 'Пароль должен быть не короче 8 символов'
+      return undefined
+    }
+
+    case 'confirmPassword': {
+      if (!strValue) return 'Введите пароль еще раз'
+      if (strValue !== compareValue) return 'Пароли не совпадают'
       return undefined
     }
 

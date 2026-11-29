@@ -11,7 +11,7 @@ export const RegisterPage = () => {
   }
 
   return (
-    <div className="login-page">
+    <div className="auth-page">
       <AuthLayout
         heading="ПРИСОЕДИНЯЙТЕСЬ К ABIBAS"
         subheading="РЕГИСТРАЦИЯ"

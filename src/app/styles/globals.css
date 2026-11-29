@@ -55,3 +55,14 @@ h6 {
 .form-error-text {
   margin-bottom: -14px;
 }
+
+
+/* страницы */
+.auth-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  margin: 56px 0;
+  min-width: 480px;
+}

@@ -1,7 +1,6 @@
 import { AuthLayout, CustomLink, Text } from "@/shared/ui"
 import { Navigate } from "react-router-dom"
 import { useAuth } from "@/entities/session"
-import './ForgotPasswordPage.css'
 import { ForgotPasswordForm } from "@/features/forgot-password"
 import { useState } from "react"
 
@@ -15,7 +14,7 @@ export const ForgotPasswordPage = () => {
 
 
   return (
-    <div className="forgot-password-page">
+    <div className="auth-page">
       <AuthLayout
         heading="СБРОС. ПЕРЕФОКУС."
         subheading="ВОССТАНОВЛЕНИЕ"
