@@ -8,11 +8,13 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [isAuth, setIsAuth] = useState<boolean>(() => Boolean(tokenStorage.getAccessToken()));
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
-  const loginUser = useCallback((access_token: string, refresh_token: string, rememberMe: boolean) => {
+  const loginUser = useCallback(async (access_token: string, refresh_token: string, rememberMe: boolean) => {
     tokenStorage.setTokens(access_token, refresh_token, rememberMe);
+    const user = await getMeRequest();
+    setUser(user);
     setIsAuth(true);
   }, []);
-
+  
   const logout = useCallback(() => {
     tokenStorage.removeTokens();
     setUser(null);

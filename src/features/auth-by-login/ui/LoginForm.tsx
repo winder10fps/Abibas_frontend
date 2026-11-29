@@ -13,7 +13,7 @@ export const LoginForm = () => {
   const [rememberMe, setRememberMe] = useState(false)
 
   const [isSubmitting, setIsSubmitting] = useState(false)
-
+  
   const [errors, setErrors] = useState<LoginErrors>({})
 
   const { loginUser } = useAuth()
@@ -24,8 +24,8 @@ export const LoginForm = () => {
     setIsSubmitting(true)
 
     const formErrors = validateLoginForm(login, password)
-    setErrors(formErrors)
     if (Object.keys(formErrors).length > 0) {
+      setErrors(formErrors)
       setIsSubmitting(false)
       return
     }
@@ -84,7 +84,7 @@ export const LoginForm = () => {
           checked={rememberMe}
           onChange={(e) => setRememberMe(e.target.checked)}
         />
-        <CustomLink to='/reset' size='mini' color='accent'>Забыли пароль?</CustomLink>
+        <CustomLink to='/forgot-password' size='mini' color='accent'>Забыли пароль?</CustomLink>
       </div>
       <Button variant='primary' type='submit' disabled={isSubmitting}>Войти →</Button>
       <Text size='mini' color='foreground'>Защищено зашифрованным соединением. Ваши данные остаются вашими.</Text>
