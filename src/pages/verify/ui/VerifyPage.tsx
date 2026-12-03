@@ -1,6 +1,7 @@
 import { Navigate, useLocation } from 'react-router-dom'
 import { AuthLayout, Text } from '@/shared/ui'
 import { VerifyEmailForm } from '@/features/verify-email'
+import { AUTH_ROUTES } from '@/shared/constans'
 
 export type VerifyLocationState = {
   email: string
@@ -12,7 +13,7 @@ export const VerifyPage = () => {
   const { email } = state
 
   if (!email) {
-    return <Navigate to={'/register'} />
+    return <Navigate to={AUTH_ROUTES.REGISTER} />
   }
 
   return (

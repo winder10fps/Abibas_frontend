@@ -4,6 +4,7 @@ import { validateRegisterForm, type RegisterErrors } from '../model/validateRegi
 import { registerRequest } from '../api/registerRequest'
 import { useNavigate } from 'react-router-dom'
 import { isAxiosError } from 'axios'
+import { AUTH_ROUTES } from '@/shared/constans'
 
 
 export const RegisterForm = () => {
@@ -59,7 +60,7 @@ export const RegisterForm = () => {
         agreeToTerms
       })
 
-      navigate('/verify', {
+      navigate(AUTH_ROUTES.VERIFY, {
         state: {
           email: email
         }

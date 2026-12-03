@@ -1,0 +1,1 @@
+export { AUTH_ROUTES, ROUTES } from './routes'

@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router-dom'
 import { isAxiosError } from 'axios'
 import './VerifyEmailCode.css'
 import { resendCodeRequest } from '../api/resendCodeRequest'
+import { ROUTES } from '@/shared/constans'
 
 type VerifyEmailFormProps = {
   email: string
@@ -26,7 +27,7 @@ export const VerifyEmailForm = ({ email }: VerifyEmailFormProps) => {
     try {
       const { accessTokenResponse, refreshToken } = await varifyEmailRequest({ email, verificationCode })
       loginUser(accessTokenResponse, refreshToken, false)
-      navigate('/profile')
+      navigate(ROUTES.PROFILE)
     }
     catch (httpError) {
       setVerificationCode('')

@@ -1,5 +1,6 @@
 import { useAuth } from "@/entities/session"
 import { ResetPasswordForm } from "@/features/reset-password"
+import { AUTH_ROUTES, ROUTES } from "@/shared/constans"
 import { AuthLayout, CustomLink, Text } from "@/shared/ui"
 import { Navigate, useSearchParams } from "react-router-dom"
 
@@ -8,12 +9,12 @@ export const ResetPasswordPage = () => {
 
   const { isAuth } = useAuth()
   if (isAuth) {
-    return <Navigate to={'/profile'} replace />
+    return <Navigate to={ROUTES.PROFILE} replace />
   }
 
   const resetToken = searchParams.get('token')
   if (!resetToken) {
-    return <Navigate to={'/login'} replace />
+    return <Navigate to={AUTH_ROUTES.LOGIN} replace />
   }
 
   return (
@@ -30,7 +31,7 @@ export const ResetPasswordPage = () => {
       </AuthLayout>
       <Text color="foreground" size="default" className="login-page_link">
         Вспомнили?
-        <CustomLink to="/login"> Вернуться к входу →</CustomLink>
+        <CustomLink to={AUTH_ROUTES.LOGIN}> Вернуться к входу →</CustomLink>
       </Text>
     </div>
   )

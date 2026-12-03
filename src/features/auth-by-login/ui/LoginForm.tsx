@@ -6,6 +6,7 @@ import { useAuth } from '@/entities/session'
 import { useNavigate } from 'react-router-dom'
 import { isAxiosError } from 'axios'
 import { validateLoginForm, type LoginErrors } from '../model/validateLogin'
+import { ROUTES } from '@/shared/constans'
 
 export const LoginForm = () => {
   const [login, setEmail] = useState('')
@@ -35,7 +36,7 @@ export const LoginForm = () => {
       const { accessTokenResponse, refreshToken } = await loginRequest({ login, password, rememberMe })
       loginUser(accessTokenResponse, refreshToken, rememberMe)
 
-      navigate('/profile')
+      navigate(ROUTES.PROFILE)
     }
     catch (httpError) {
       setEmail('')

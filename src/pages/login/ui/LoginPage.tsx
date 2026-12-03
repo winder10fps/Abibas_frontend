@@ -2,11 +2,12 @@ import { LoginForm } from "@/features/auth-by-login"
 import { AuthLayout, CustomLink, Text } from "@/shared/ui"
 import { Navigate } from "react-router-dom"
 import { useAuth } from "@/entities/session"
+import { ROUTES } from "@/shared/constans"
 
 export const LoginPage = () => {
   const { isAuth } = useAuth()
   if (isAuth) {
-    return <Navigate to={'/profile'} replace />
+    return <Navigate to={ROUTES.PROFILE} replace />
   }
 
   return (

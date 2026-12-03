@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import './Header.css'
 import { IconRouterLink, Logo, RouterLink, SearchInput } from '@/shared/ui'
 import { useNavigate } from 'react-router-dom';
+import { ROUTES } from '@/shared/constans';
 
 export const Header = () => {
   const searchInputRef = useRef<HTMLInputElement>(null)
@@ -12,7 +13,7 @@ export const Header = () => {
     const trimmedQuery = searchQuery.trim()
     if (!trimmedQuery) return
 
-    navigate(`/catalog/search=${encodeURIComponent(trimmedQuery)}`)
+    navigate(ROUTES.CATALOG_SEARCH(trimmedQuery))
     console.log(searchQuery);
   }
 
@@ -20,9 +21,9 @@ export const Header = () => {
     <header className="header">
       <Logo />
       <nav className="header-nav">
-        <RouterLink to='/'>Главная</RouterLink>
-        <RouterLink to='/catalog'>Каталог</RouterLink>
-        <RouterLink to='/approach'>Наш подход</RouterLink>
+        <RouterLink to={ROUTES.HOME}>Главная</RouterLink>
+        <RouterLink to={ROUTES.CATALOG}>Каталог</RouterLink>
+        <RouterLink to={ROUTES.APPROACH}>Наш подход</RouterLink>
       </nav>
 
       <SearchInput
@@ -39,8 +40,8 @@ export const Header = () => {
       />
 
       <nav className='header-nav-icons'>
-        <IconRouterLink to='/cart' iconPath='/icons/cart.svg' alt='🛒' />
-        <IconRouterLink to={'/profile'} iconPath='/icons/profile.svg' alt='👤' />
+        <IconRouterLink to={ROUTES.CART} iconPath='/icons/cart.svg' alt='🛒' />
+        <IconRouterLink to={ROUTES.PROFILE} iconPath='/icons/profile.svg' alt='👤' />
       </nav>
     </header>
   )

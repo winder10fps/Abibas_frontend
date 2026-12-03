@@ -1,0 +1,61 @@
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import type React from "react";
+import { HomePage } from "@/pages/home";
+import { Layout } from "@/app/layout";
+import { ProfilePage } from "@/pages/profile";
+import { LoginPage } from "@/pages/login";
+import { RegisterPage } from "@/pages/register";
+import { VerifyPage } from "@/pages/verify";
+import { ForgotPasswordPage } from "@/pages/forgot-password";
+import { ResetPasswordPage } from "@/pages/reset-password";
+import ProtectedRouter from "./ProtectedRouter";
+import { AUTH_ROUTES, ROUTES } from "@/shared/constans";
+
+
+const router = createBrowserRouter([
+  {
+    path: '/',
+    element: <Layout />,
+    children: [
+      {
+        index: true,
+        element: <HomePage />
+      },
+      {
+        path: AUTH_ROUTES.LOGIN,
+        element: <LoginPage />
+      },
+      {
+        path: AUTH_ROUTES.REGISTER,
+        element: <RegisterPage />
+      },
+      {
+        path: AUTH_ROUTES.VERIFY,
+        element: <VerifyPage />
+      },
+      {
+        path: AUTH_ROUTES.FORGOT_PASSWORD,
+        element: <ForgotPasswordPage />
+      },
+      {
+        path: AUTH_ROUTES.RESET_PASSWORD,
+        element: <ResetPasswordPage />
+      },
+
+      // без логина не открыть
+      {
+        element: <ProtectedRouter />,
+        children: [
+          {
+            path: ROUTES.PROFILE,
+            element: <ProfilePage />
+          }
+        ]
+      }
+    ]
+  }
+])
+
+export const AppRouter: React.FC = () => {
+  return <RouterProvider router={router} />
+}

@@ -5,6 +5,7 @@ import { isAxiosError } from 'axios'
 import { useAuth } from '@/entities/session'
 import { useNavigate } from 'react-router-dom'
 import { validateResetPasswordForm, type ResetPasswordErrors } from '../model/validateResetPasswordForm'
+import { ROUTES } from '@/shared/constans'
 
 type ResetPasswordFormProps = {
   resetToken: string
@@ -48,7 +49,7 @@ export const ResetPasswordForm = ({ resetToken }: ResetPasswordFormProps) => {
         confirmPassword
       })
       loginUser(accessTokenResponse, refreshToken, false)
-      navigate('/profile')
+      navigate(ROUTES.PROFILE)
     }
     catch (httpError) {
       clearInputs()

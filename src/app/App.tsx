@@ -1,9 +1,9 @@
 import './styles/reset.css'
 import './styles/globals.css'
 import './styles/variables.css'
-import { AppRouter } from './router'
 import { AuthProvider } from '@/entities/session'
 import { StrictMode } from 'react'
+import { AppRouter } from './router'
 
 function App() {
   return (

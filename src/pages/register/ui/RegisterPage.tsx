@@ -1,5 +1,6 @@
 import { useAuth } from "@/entities/session"
 import { RegisterForm } from "@/features/register"
+import { AUTH_ROUTES, ROUTES } from "@/shared/constans"
 import { AuthLayout, CustomLink, Text } from "@/shared/ui"
 import { Navigate } from "react-router-dom"
 
@@ -7,7 +8,7 @@ import { Navigate } from "react-router-dom"
 export const RegisterPage = () => {
   const { isAuth } = useAuth()
   if (isAuth) {
-    return <Navigate to={'/profile'} replace />
+    return <Navigate to={ROUTES.PROFILE} replace />
   }
 
   return (
@@ -21,7 +22,7 @@ export const RegisterPage = () => {
       </AuthLayout>
       <Text color="foreground" size="default" className="login-page_link">
         Уже есть аккаунт?
-        <CustomLink to="/login"> Войти →</CustomLink>
+        <CustomLink to={AUTH_ROUTES.LOGIN}> Войти →</CustomLink>
       </Text>
     </div>
   )

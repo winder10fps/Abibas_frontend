@@ -1,8 +1,15 @@
 import axios from "axios";
 import { BASE_URL } from "@/shared/config";
 import { tokenStorage } from "@/shared/lib";
+import { AUTH_ROUTES } from "../constans";
 
-const PUBLIC_AUTH_PATHS = ['/login', '/register', '/verify', '/reset']
+const PUBLIC_AUTH_PATHS: string[] = [
+  AUTH_ROUTES.LOGIN,
+  AUTH_ROUTES.REGISTER,
+  AUTH_ROUTES.VERIFY,
+  AUTH_ROUTES.FORGOT_PASSWORD,
+  AUTH_ROUTES.RESET_PASSWORD
+]
 
 export const api = axios.create({
   baseURL: BASE_URL,
@@ -64,7 +71,7 @@ api.interceptors.response.use(
     catch {
       tokenStorage.removeTokens()
       if (!PUBLIC_AUTH_PATHS.includes(window.location.pathname)) {
-        window.location.href = '/login'
+        window.location.href = AUTH_ROUTES.LOGIN
       }
       return Promise.reject(error)
     }
