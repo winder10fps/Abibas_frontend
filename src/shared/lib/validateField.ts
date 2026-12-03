@@ -23,7 +23,7 @@ export const validateField = (
 
   switch (type) {
     case 'email': {
-      if (!trimmed) return 'Введите адрес электронной почты'
+      if (!trimmed) return 'Введите логин'
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
         return 'Некорректный формат email'
       }

@@ -93,7 +93,7 @@ export const RegisterForm = () => {
       noValidate
     >
       {formError &&
-        <Text color='accent' size='micro' className='form-error-text'>{formError}</Text>
+        <Text color='accent' size='mini' className='form-error-text'>{formError}</Text>
       }
       <Input
         id="register-first-name"

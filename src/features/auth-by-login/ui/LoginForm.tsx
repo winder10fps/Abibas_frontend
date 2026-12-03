@@ -13,8 +13,9 @@ export const LoginForm = () => {
   const [rememberMe, setRememberMe] = useState(false)
 
   const [isSubmitting, setIsSubmitting] = useState(false)
-  
+
   const [errors, setErrors] = useState<LoginErrors>({})
+  const [formError, setFormError] = useState('')
 
   const { loginUser } = useAuth()
   const navigate = useNavigate()
@@ -37,16 +38,18 @@ export const LoginForm = () => {
       navigate('/profile')
     }
     catch (httpError) {
+      setEmail('')
+      setPassword('')
       if (isAxiosError(httpError)) {
         const errorData = httpError.response?.data
         if (errorData)
-          setErrors({ login: errorData })
+          setFormError(errorData)
         else {
-          setErrors({ login: 'Ошибка, попробуйте снова' })
+          setFormError('Ошибка, попробуйте снова')
         }
       }
       else {
-        setErrors({ login: 'Непредвиденная ошибка. Попробуйте ещё раз' })
+        setFormError('Непредвиденная ошибка. Попробуйте ещё раз')
       }
     }
     finally {
@@ -56,6 +59,9 @@ export const LoginForm = () => {
 
   return (
     <form className="auth-form" onSubmit={handleLogin} noValidate>
+      {formError &&
+        <Text color='accent' size='mini' className='form-error-text'>{formError}</Text>
+      }
       <Input
         id="login-email"
         label='Телефон / адрес электронной почты'
