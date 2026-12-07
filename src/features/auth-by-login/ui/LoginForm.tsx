@@ -6,7 +6,7 @@ import { useAuth } from '@/entities/session'
 import { useNavigate } from 'react-router-dom'
 import { isAxiosError } from 'axios'
 import { validateLoginForm, type LoginErrors } from '../model/validateLogin'
-import { ROUTES } from '@/shared/constans'
+import { AUTH_ROUTES, ROUTES } from '@/shared/constans'
 
 export const LoginForm = () => {
   const [login, setEmail] = useState('')
@@ -91,7 +91,7 @@ export const LoginForm = () => {
           checked={rememberMe}
           onChange={(e) => setRememberMe(e.target.checked)}
         />
-        <CustomLink to='/forgot-password' size='mini' color='accent'>Забыли пароль?</CustomLink>
+        <CustomLink to={AUTH_ROUTES.FORGOT_PASSWORD} size='mini' color='accent'>Забыли пароль?</CustomLink>
       </div>
       <Button variant='primary' type='submit' disabled={isSubmitting}>Войти →</Button>
       <Text size='mini' color='foreground'>Защищено зашифрованным соединением. Ваши данные остаются вашими.</Text>

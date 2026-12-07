@@ -2,7 +2,7 @@ import { LoginForm } from "@/features/auth-by-login"
 import { AuthLayout, CustomLink, Text } from "@/shared/ui"
 import { Navigate } from "react-router-dom"
 import { useAuth } from "@/entities/session"
-import { ROUTES } from "@/shared/constans"
+import { AUTH_ROUTES, ROUTES } from "@/shared/constans"
 
 export const LoginPage = () => {
   const { isAuth } = useAuth()
@@ -21,7 +21,7 @@ export const LoginPage = () => {
       </AuthLayout>
       <Text color="foreground" size="default" className="login-page_link">
         Впервые тут?
-        <CustomLink to="/register"> Создайте учетную запись →</CustomLink>
+        <CustomLink to={AUTH_ROUTES.REGISTER}> Создайте учетную запись →</CustomLink>
       </Text>
     </div>
   )
