@@ -6,6 +6,7 @@ export type UserProfile = {
   lastName: string;
   email: string;
   phoneNum: string;
+  createdAt: string;
 }
 
 export const getMeRequest = async (): Promise<UserProfile> => {

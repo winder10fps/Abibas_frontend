@@ -1,0 +1,12 @@
+.progile-page-content {
+    margin-top: 40px;
+    display: flex;
+    gap: 64px;
+}
+
+.profile-page__info {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    width: 100%;
+}

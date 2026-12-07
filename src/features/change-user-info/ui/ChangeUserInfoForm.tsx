@@ -1,0 +1,144 @@
+import { Button, Input, Text } from "@/shared/ui"
+import './ChangeUserInfoForm.css'
+import { validateChangeUserInfoForm, type ChangeUserInfoErrors } from "../model/validateChangeUserInfoForm"
+import { useEffect, useState, type SubmitEvent } from "react"
+import { useAuth } from "@/entities/session"
+import { changeUserInfoRequest } from "../api/changeUserInfoRequest"
+import axios from "axios"
+
+export const ChangeUserInfoForm = () => {
+    const { user } = useAuth()
+
+    const [errors, setErrors] = useState<ChangeUserInfoErrors>({})
+    const [formError, setFormError] = useState<string | null>(null)
+
+    const [isSubmitting, setIsSubmitting] = useState(false)
+
+    const [firstName, setFirstName] = useState('')
+    const [lastName, setLastName] = useState('')
+    const [email, setEmail] = useState('')
+    const [phoneNum, setPhoneNum] = useState('')
+
+    useEffect(() => {
+        setDefaultInputs()
+    }, [user])
+
+    const setDefaultInputs = () => {
+        if (user) {
+            setFirstName(user.firstName)
+            setLastName(user.lastName)
+            setEmail(user.email)
+            setPhoneNum(user.phoneNum)
+        }
+    }
+
+    const handleChangeUserInfoFormSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
+        e.preventDefault()
+
+        const formErrors = validateChangeUserInfoForm(
+            firstName,
+            lastName,
+            email,
+            phoneNum,
+        )
+        setErrors(formErrors)
+        if (Object.keys(formErrors).length > 0) {
+            return
+        }
+
+        setIsSubmitting(true)
+        try {
+            await changeUserInfoRequest({
+                firstName,
+                lastName,
+                email,
+                phoneNum
+            })
+        }
+        catch (httpError) {
+            setDefaultInputs()
+            if (axios.isAxiosError(httpError)) {
+                const errorData = httpError.response?.data
+                if (errorData)
+                    setFormError(errorData)
+                else {
+                    setFormError('Ошибка, попробуйте снова')
+                }
+            } else {
+                setFormError('Произошла неизвестная ошибка')
+            }
+        }
+        finally {
+            setIsSubmitting(false)
+        }
+    }
+
+    return (
+        <form
+            className="change-user-info-form"
+            onSubmit={handleChangeUserInfoFormSubmit}
+        >
+            {formError &&
+                <Text color='accent' size='mini' className='form-error-text'>{formError}</Text>
+            }
+            <div className="change-user-info-form__inputs">
+                <Input
+                    id="profile-first-name"
+                    label="Имя"
+                    type='text'
+                    value={firstName}
+                    onChange={(e) => {
+                        setErrors((prev) => ({ ...prev, firstName: undefined }))
+                        setFirstName(e.target.value)
+                    }}
+                    errorMessage={errors.firstName}
+                />
+                <Input
+                    id="profile-last-name"
+                    label="Фамилия"
+                    type='text'
+                    value={lastName}
+                    onChange={(e) => {
+                        setErrors((prev) => ({ ...prev, lastName: undefined }))
+                        setLastName(e.target.value)
+                    }}
+                    errorMessage={errors.lastName}
+                />
+                <Input
+                    id="profile-email"
+                    label="Адрес электронной почты"
+                    type='email'
+                    value={email}
+                    onChange={(e) => {
+                        setErrors((prev) => ({ ...prev, email: undefined }))
+                        setEmail(e.target.value)
+                    }}
+                    errorMessage={errors.email}
+                />
+                <Input
+                    id="profile-phone"
+                    label="Номер телефона"
+                    type='text'
+                    value={phoneNum}
+                    onChange={(e) => {
+                        setErrors((prev) => ({ ...prev, phoneNum: undefined }))
+                        setPhoneNum(e.target.value)
+                    }}
+                    errorMessage={errors.phoneNum}
+                />
+            </div>
+            <div className="change-user-info-form__bottom">
+                <Button
+                    type="submit"
+                    variant="primary"
+                    disabled={isSubmitting}
+                >
+                    Сохраните изменения
+                </Button>
+                <Text size="mini" color="foreground">
+                    Изменения вступят в силу только для следующих заказов.
+                </Text>
+            </div>
+        </form>
+    )
+}

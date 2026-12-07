@@ -1,0 +1,18 @@
+.change-user-info-form {
+    
+}
+
+.change-user-info-form__inputs {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.change-user-info-form__bottom {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-top: 24px;
+}
+
