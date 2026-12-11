@@ -11,6 +11,7 @@
 
   --border-accent: 1px solid var(--color-accent);
   --border-secondary: 1px solid var(--color-secondary);
+  --border-foreground: 1px solid var(--color-foreground);
 
   --transition-super-fast: .15s;
   --transition-fast: .3s;

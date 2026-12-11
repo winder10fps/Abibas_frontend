@@ -7,7 +7,12 @@ type ChangeUserInfoRequest = {
     phoneNum: string,
 }
 
+type ChangeUserInfoResponse = {
+    message: string,
+    requiresLogin: boolean
+}
 
-export const changeUserInfoRequest = async (data: ChangeUserInfoRequest): Promise<void> => {
-    await api.put('/profile/edit', data)
+export const changeUserInfoRequest = async (data: ChangeUserInfoRequest): Promise<ChangeUserInfoResponse> => {
+    const response = await api.put('/profile/edit', data)
+    return response.data
 }

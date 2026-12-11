@@ -7,7 +7,7 @@ import { changeUserInfoRequest } from "../api/changeUserInfoRequest"
 import axios from "axios"
 
 export const ChangeUserInfoForm = () => {
-    const { user, updateUser } = useAuth()
+    const { user, updateUser, logout } = useAuth()
 
     const [errors, setErrors] = useState<ChangeUserInfoErrors>({})
     const [formError, setFormError] = useState<string | null>(null)
@@ -53,13 +53,15 @@ export const ChangeUserInfoForm = () => {
 
         setIsSubmitting(true)
         try {
-            await changeUserInfoRequest({
+            const { message, requiresLogin } = await changeUserInfoRequest({
                 firstName,
                 lastName,
                 email,
                 phoneNum
             })
             updateUser()
+            alert(message)
+            if (requiresLogin) logout()
         }
         catch (httpError) {
             setDefaultInputs()
