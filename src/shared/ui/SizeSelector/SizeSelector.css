@@ -7,6 +7,19 @@
   border: var(--border-secondary);
   text-transform: uppercase;
   transition: all var(--transition-fast);
+  width: 100%;
+  height: 100%;
+}
+
+.size-selector:hover {
+  opacity: .9;
+  cursor: pointer;
+}
+
+.size-selector:disabled {
+  pointer-events: none;
+  opacity: 1;
+
 }
 
 .size-selector-native {

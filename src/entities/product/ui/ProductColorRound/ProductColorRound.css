@@ -1,0 +1,21 @@
+.product__color-round {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+}
+
+
+.product__color-round.black {
+  background-color: var(--color-background);
+  border: var(--border-secondary)
+}
+
+.product__color-round.white {
+  background-color: #e3e1da;
+  border: var(--border-foreground)
+}
+
+.product__color-round.gray {
+  background-color: var(--color-secondary);
+  border: var(--border-foreground)
+}

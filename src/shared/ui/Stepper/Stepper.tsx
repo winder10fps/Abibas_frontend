@@ -1,7 +1,8 @@
 import { Text } from '@/shared/ui'
 import './Stepper.css'
+import type { ComponentPropsWithRef } from 'react'
 
-type Props = {
+type StepperProps = ComponentPropsWithRef<'div'> & {
   quantity: number
   maxQuantity: number
   onIncrease: () => void
@@ -12,14 +13,15 @@ export const Stepper = ({
   quantity,
   maxQuantity,
   onIncrease,
-  onDecrease
-}: Props) => {
+  onDecrease,
+  className
+}: StepperProps) => {
   return (
-    <div className='stepper'>
+    <div className={`stepper ${className}`}>
       <button
         className='stepper-button'
         onClick={() => onDecrease()}
-        disabled={quantity <= 1}
+        disabled={quantity < 1}
       >
         <Text color='light' size='big'>−</Text>
       </button>

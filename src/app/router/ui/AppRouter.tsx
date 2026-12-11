@@ -11,6 +11,7 @@ import { ResetPasswordPage } from "@/pages/reset-password";
 import ProtectedRouter from "./ProtectedRouter";
 import { AUTH_ROUTES, ROUTES } from "@/shared/constans";
 import { NotFoundPage } from "@/pages/not-found";
+import { ProductPage } from "@/pages/product";
 
 
 const router = createBrowserRouter([
@@ -41,6 +42,10 @@ const router = createBrowserRouter([
       {
         path: AUTH_ROUTES.RESET_PASSWORD,
         element: <ResetPasswordPage />
+      },
+      {
+        path: ROUTES.PRODUCT(),
+        element: <ProductPage />
       },
 
       // без логина не открыть

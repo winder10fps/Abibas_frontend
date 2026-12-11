@@ -1,0 +1,11 @@
+.product-page__content {
+  display: flex;
+  justify-content: space-between;
+}
+
+.product-page__information {
+  display: flex;
+  flex-direction: column;
+  max-width: 680px;
+  gap: 32px;
+}

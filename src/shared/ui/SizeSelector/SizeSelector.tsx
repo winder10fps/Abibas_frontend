@@ -26,6 +26,7 @@ export const SizeSelector = ({
         ref={ref}
         type='checkbox'
         className='size-selector-native'
+        checked={checked}
         {...props}
       />
       <Text size='default' color={getTextColor()}>{size}</Text>
