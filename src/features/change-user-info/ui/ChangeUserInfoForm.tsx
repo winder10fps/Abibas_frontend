@@ -1,27 +1,32 @@
 import { Button, Input, Text } from "@/shared/ui"
 import './ChangeUserInfoForm.css'
 import { validateChangeUserInfoForm, type ChangeUserInfoErrors } from "../model/validateChangeUserInfoForm"
-import { useEffect, useState, type SubmitEvent } from "react"
+import { useState, type SubmitEvent } from "react"
 import { useAuth } from "@/entities/session"
 import { changeUserInfoRequest } from "../api/changeUserInfoRequest"
 import axios from "axios"
 
 export const ChangeUserInfoForm = () => {
-    const { user } = useAuth()
+    const { user, updateUser } = useAuth()
 
     const [errors, setErrors] = useState<ChangeUserInfoErrors>({})
     const [formError, setFormError] = useState<string | null>(null)
 
     const [isSubmitting, setIsSubmitting] = useState(false)
 
-    const [firstName, setFirstName] = useState('')
-    const [lastName, setLastName] = useState('')
-    const [email, setEmail] = useState('')
-    const [phoneNum, setPhoneNum] = useState('')
+    const [prevUser, setPrevUser] = useState(user)
+    const [firstName, setFirstName] = useState(user?.firstName ?? '')
+    const [lastName, setLastName] = useState(user?.lastName ?? '')
+    const [email, setEmail] = useState(user?.email ?? '')
+    const [phoneNum, setPhoneNum] = useState(user?.phoneNum ?? '')
 
-    useEffect(() => {
-        setDefaultInputs()
-    }, [user])
+    if (user !== prevUser) {
+        setPrevUser(user)
+        setFirstName(user?.firstName ?? '')
+        setLastName(user?.lastName ?? '')
+        setEmail(user?.email ?? '')
+        setPhoneNum(user?.phoneNum ?? '')
+    }
 
     const setDefaultInputs = () => {
         if (user) {
@@ -54,6 +59,7 @@ export const ChangeUserInfoForm = () => {
                 email,
                 phoneNum
             })
+            updateUser()
         }
         catch (httpError) {
             setDefaultInputs()

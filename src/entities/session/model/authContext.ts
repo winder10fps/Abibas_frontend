@@ -6,7 +6,8 @@ type AuthContextType = {
   isAuth: boolean
   isLoading: boolean
   loginUser: (access_token: string, refresh_token: string, rememberMe: boolean) => void
-  logout: () => void
+  logout: () => void,
+  updateUser: () => void
 }
 
 export const AuthContext = createContext<AuthContextType | null>(null)
