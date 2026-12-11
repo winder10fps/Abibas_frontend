@@ -10,6 +10,7 @@ import { ForgotPasswordPage } from "@/pages/forgot-password";
 import { ResetPasswordPage } from "@/pages/reset-password";
 import ProtectedRouter from "./ProtectedRouter";
 import { AUTH_ROUTES, ROUTES } from "@/shared/constans";
+import { NotFoundPage } from "@/pages/not-found";
 
 
 const router = createBrowserRouter([
@@ -51,6 +52,12 @@ const router = createBrowserRouter([
             element: <ProfilePage />
           }
         ]
+      },
+
+      // 404
+      {
+        path: '*',
+        element: <NotFoundPage />
       }
     ]
   }

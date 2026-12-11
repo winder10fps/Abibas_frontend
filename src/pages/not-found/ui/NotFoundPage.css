@@ -1,0 +1,15 @@
+.not-found-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: center;
+}
+
+.text404 {
+  font-family: var(--second-family);
+  font-weight: 700;
+  font-size: 240px;
+  line-height: 100%;
+  letter-spacing: -0.02em;
+  color: var(--color-foreground);
+}
