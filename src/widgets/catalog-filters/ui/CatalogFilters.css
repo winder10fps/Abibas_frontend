@@ -1,0 +1,42 @@
+.catalog-filters {
+  max-width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 38px;
+}
+
+.catalog-filters__top {
+  display: flex;
+  justify-content: space-between;
+}
+
+.catalog-filters__top h5 {
+  margin-right: auto;
+  margin-left: 12px;
+}
+
+
+.catalog-filters__price {
+  margin-top: 30px;
+}
+
+.catalog-filters__sizes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 26px;
+}
+
+.catalog-filters__types {
+  margin-top: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.catalog-filters__categories {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 20px;
+}

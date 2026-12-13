@@ -3,7 +3,7 @@ import './Button.css'
 
 type ButtonProps = ComponentPropsWithRef<'button'> & {
   variant: 'primary' | 'secondary' | 'text'
-  type: 'button' | 'submit'
+  type: 'button' | 'submit' | 'reset'
 }
 
 export const Button = ({

@@ -1,0 +1,16 @@
+.radio-text:has(.radio-text-native:checked) .radio-text-label {
+  color: var(--color-accent);
+}
+
+.radio-text-native {
+  width: 0;
+  height: 0;
+}
+
+.radio-text:not(.radio-text:has(.radio-text-native:checked)):hover {
+  opacity: .8;
+}
+
+.radio-text {
+  transition: all var(--transition-fast);
+}

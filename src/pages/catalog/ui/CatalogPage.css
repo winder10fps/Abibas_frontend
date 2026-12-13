@@ -1,0 +1,16 @@
+.catalog-page {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+.catalog__top {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.catalog__text-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}

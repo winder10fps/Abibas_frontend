@@ -12,6 +12,7 @@ import ProtectedRouter from "./ProtectedRouter";
 import { AUTH_ROUTES, ROUTES } from "@/shared/constans";
 import { NotFoundPage } from "@/pages/not-found";
 import { ProductPage } from "@/pages/product";
+import { CatalogPage } from "@/pages/catalog";
 
 
 const router = createBrowserRouter([
@@ -47,6 +48,10 @@ const router = createBrowserRouter([
         path: ROUTES.PRODUCT(),
         element: <ProductPage />
       },
+      {
+        path: ROUTES.CATALOG,
+        element: <CatalogPage />
+      },
 
       // без логина не открыть
       {
@@ -55,7 +60,11 @@ const router = createBrowserRouter([
           {
             path: ROUTES.PROFILE,
             element: <ProfilePage />
-          }
+          },
+          // {
+          //   path: ROUTES.CART,
+          //   element: <CartPage />
+          // }
         ]
       },
 

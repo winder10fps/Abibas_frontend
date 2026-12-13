@@ -1,0 +1,1 @@
+export { type CatalogFiltersValues } from './model/types'
