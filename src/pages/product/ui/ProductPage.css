@@ -1,3 +1,9 @@
+.product-page {
+  display: flex;
+  justify-content: space-between;
+  gap: 80px;
+}
+
 .product-page__content {
   display: flex;
   justify-content: space-between;

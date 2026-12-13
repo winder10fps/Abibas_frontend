@@ -8,6 +8,7 @@ import { ProductSizeAndColor } from "./ProductSizeAndColor/ProductSizeAndColor"
 import type { Product, ProductSize } from "@/entities/product"
 import { useState } from "react"
 import { AddProductToCart } from "@/features/add-to-cart"
+import { ProductImageGallery } from "./ProductImageGallery/ProductImageGallery"
 
 
 export const ProductPage = () => {
@@ -25,9 +26,10 @@ export const ProductPage = () => {
 
 const ProductPageContent = ({ product }: { product: Product }) => {
   const [selectedSize, setSelectedSize] = useState<ProductSize>(product.sizes[0])
-  
+
   return (
     <div className="page product-page">
+      <ProductImageGallery product={product} />
       <div className="product-page__content">
         <div className="product-page__left" />
         <div className="product-page__information">
