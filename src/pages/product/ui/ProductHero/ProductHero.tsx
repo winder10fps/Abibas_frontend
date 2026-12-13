@@ -14,7 +14,7 @@ export const ProductHero = ({ product }: ProductHeroProps) => {
       <div className="product-hero__price-rating">
         <h4>{product.price.toLocaleString()} ₽</h4>
         <Text size="mini" color="foreground">
-          {'★'.repeat(Math.round(product.averageRating))} {product.averageRating}
+          {'★'.repeat(Math.round(product.averageRating))} {(product.averageRating.toFixed(1))}
         </Text>
       </div>
       <Text color="foreground" size="big">{product.description}</Text>

@@ -1,0 +1,24 @@
+.product-tech-details {
+  margin-top: 24px;
+}
+
+.product-tech-details__table {
+  margin-top: 8px;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.product-tech-details__left {
+  text-transform: uppercase;
+  width: 140px;
+}
+
+.product-tech-details__table td{
+  padding: 16px 0;
+}
+
+.product-tech-details__table tr{
+  border-bottom: var(--border-secondary);
+}
+
+

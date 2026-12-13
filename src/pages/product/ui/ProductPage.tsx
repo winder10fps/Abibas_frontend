@@ -9,6 +9,7 @@ import type { Product, ProductSize } from "@/entities/product"
 import { useState } from "react"
 import { AddProductToCart } from "@/features/add-to-cart"
 import { ProductImageGallery } from "./ProductImageGallery/ProductImageGallery"
+import { ProductTechDetails } from "./ProductTechDetails/ProductTechDetails"
 
 
 export const ProductPage = () => {
@@ -41,6 +42,7 @@ const ProductPageContent = ({ product }: { product: Product }) => {
             onChange={setSelectedSize}
           />
           <AddProductToCart selectedSize={selectedSize!} product={product} />
+          <ProductTechDetails productTechDetails={product.technicalDetails} />
         </div>
       </div>
     </div>

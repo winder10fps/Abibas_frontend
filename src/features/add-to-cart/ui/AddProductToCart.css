@@ -1,6 +1,7 @@
 .add-product-to-cart {
   padding: 24px;
   background-color: var(--color-dark);
+  border: var(--border-secondary);
 }
 
 .add-product-to-cart__top {
