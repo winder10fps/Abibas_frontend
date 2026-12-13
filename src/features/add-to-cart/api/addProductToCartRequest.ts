@@ -15,7 +15,7 @@ type AddProductToCartResponse = {
 export const addProductToCartRequest = async (
   data: AddProductToCartRequest
 ): Promise<AddProductToCartResponse> => {
-  const response = await api.post('/cart/add', data)
+  const response = await api.post('/cart/add_item', data)
   return response.data
 }
 

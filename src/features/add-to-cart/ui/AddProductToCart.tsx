@@ -10,10 +10,9 @@ type AddProductToCartProps = {
 }
 
 export const AddProductToCart = ({ selectedSize, product }: AddProductToCartProps) => {
-  const [quantity, setQuentity] = useState(0)
+  const [quantity, setQuantity] = useState(0)
 
   const addButtonClick = async () => {
-    console.log(selectedSize, quantity, product.id);
     try {
       await addProductToCartRequest({
         productId: product.id,
@@ -21,6 +20,7 @@ export const AddProductToCart = ({ selectedSize, product }: AddProductToCartProp
         size: selectedSize,
         color: product.color
       })
+      setQuantity(1)
     }
     catch (error) {
       console.log(error);
@@ -49,11 +49,11 @@ export const AddProductToCart = ({ selectedSize, product }: AddProductToCartProp
               maxQuantity={10}
               onIncrease={() =>
                 //updateCart
-                setQuentity((prev) => prev + 1)
+                setQuantity((prev) => prev + 1)
               }
               onDecrease={
                 //updateCart
-                () => setQuentity((prev) => prev - 1)
+                () => setQuantity((prev) => prev - 1)
               }
             />
             <div className='add-product-to-cart__text'>

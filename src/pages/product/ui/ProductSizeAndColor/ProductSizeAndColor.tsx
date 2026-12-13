@@ -34,6 +34,7 @@ export const ProductSizeAndColor = ({
           {
             sizes.map((el) => (
               <SizeSelector
+                key={el}
                 size={el}
                 disabled={!product.sizes.includes(el)}
                 checked={value === el}
