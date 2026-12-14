@@ -1,0 +1,13 @@
+.featured-products {
+  padding-bottom: 46px;
+}
+
+.featured-products h2 {
+  margin: 12px 0 40px 0;
+}
+
+.featured-products__cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}

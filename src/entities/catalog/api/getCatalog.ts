@@ -7,11 +7,12 @@ export const getCatalog = async (
   filters: CatalogFiltersValues,
   page = 1,
   search = '',
+  pageSize = CATALOG_PAGE_SIZE
 ): Promise<CatalogData> => {
   const { data } = await api.get('/catalog', {
     params: {
       Page: page,
-      Size: CATALOG_PAGE_SIZE,
+      Size: pageSize,
       Search: search,
       CurrentCategory: filters.category,
       CurrentType: filters.type,

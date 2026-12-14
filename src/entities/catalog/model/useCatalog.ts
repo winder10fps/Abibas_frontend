@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import type { CatalogData, CatalogFiltersValues } from "./types";
 import { getCatalog } from "../api/getCatalog";
+import { CATALOG_PAGE_SIZE } from "@/shared/constans";
 
 
 export const useCatalog = (
   filters: CatalogFiltersValues,
   search: string = '',
   page: number = 1,
+  pageSize: number = CATALOG_PAGE_SIZE
 ) => {
   const [catalog, setCatalog] = useState<CatalogData | null>(null)
   const [isLoading, setIsLoading] = useState(false)
@@ -21,7 +23,7 @@ export const useCatalog = (
       setIsErrored(false)
 
       try {
-        const data = await getCatalog(filters, page, search)
+        const data = await getCatalog(filters, page, search, pageSize)
         if (data && !isCancelled)
           setCatalog(data)
       }
