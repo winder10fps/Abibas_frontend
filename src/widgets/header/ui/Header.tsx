@@ -1,21 +1,13 @@
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import './Header.css'
-import { IconRouterLink, Logo, RouterLink, SearchInput } from '@/shared/ui'
-import { useNavigate } from 'react-router-dom';
+import { IconRouterLink, Logo, RouterLink } from '@/shared/ui'
 import { ROUTES } from '@/shared/constans';
+import { SearchInput, useSearch } from '@/features/search';
 
 export const Header = () => {
   const searchInputRef = useRef<HTMLInputElement>(null)
-  const [searchQuery, setSearchQuery] = useState('');
-  const navigate = useNavigate()
 
-  const handleSearch = () => {
-    const trimmedQuery = searchQuery.trim()
-    if (!trimmedQuery) return
-
-    navigate(ROUTES.CATALOG_SEARCH(trimmedQuery))
-    console.log(searchQuery);
-  }
+  const { search, setSearch } = useSearch()
 
   return (
     <header className="header">
@@ -28,15 +20,9 @@ export const Header = () => {
 
       <SearchInput
         ref={searchInputRef}
-        value={searchQuery}
-        onChange={(e) => setSearchQuery(e.target.value)}
-        onClear={() => setSearchQuery('')}
-        onSubmit={handleSearch}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter') {
-            handleSearch()
-          }
-        }}
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+        onClear={() => setSearch('')}
       />
 
       <nav className='header-nav-icons'>

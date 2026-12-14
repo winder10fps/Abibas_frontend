@@ -1,5 +1,7 @@
 import { type ComponentPropsWithRef } from "react"
 import './SearchInput.css'
+import { useNavigate } from "react-router-dom"
+import { ROUTES } from "@/shared/constans"
 
 type SearchInputProps = ComponentPropsWithRef<'input'> & {
   onClear?: () => void
@@ -17,8 +19,15 @@ export const SearchInput = ({
   const textStyle = 'text default light'
   const hasValue = Boolean(value)
 
+  const navigate = useNavigate()
+
+  const goToCatalog = () => {
+    if (window.location.pathname != '/catalog')
+      navigate(ROUTES.CATALOG)
+  }
+
   return (
-    <div className="search-input-wrapper">
+    <div className="search-input-wrapper" onClick={goToCatalog}>
       <img src="/icons/search.svg" alt="🔍" className="search-input-icon" />
       <input
         id={id}

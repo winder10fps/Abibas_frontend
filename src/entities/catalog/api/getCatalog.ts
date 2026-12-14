@@ -7,8 +7,6 @@ export const getCatalog = async (
   page = 1,
   search = ''
 ): Promise<CatalogData> => {
-  console.log('ddd');
-
   const { data } = await api.get('/catalog', {
     params: {
       Page: page,

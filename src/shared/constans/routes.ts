@@ -2,7 +2,6 @@ export const ROUTES = {
   HOME: '/',
   PROFILE: '/profile',
   CATALOG: '/catalog',
-  CATALOG_SEARCH: (query: string) => `/catalog?search=${encodeURIComponent(query.trim())}`,
   PRODUCT: (id: string | number = ':id') => `/product/${id}`,
   CART: '/cart',
 

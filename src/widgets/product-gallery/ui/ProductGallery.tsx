@@ -5,9 +5,14 @@ import { ProductCard } from "@/entities/product"
 
 type ProductGalleryProps = {
   catalog: CatalogData | null
+  isLoading: boolean
 }
 
-export const ProductGallery = ({ catalog }: ProductGalleryProps) => {
+export const ProductGallery = ({ catalog, isLoading }: ProductGalleryProps) => {
+  if (isLoading) {
+    return <h3>Загрузка...</h3>
+  }
+
   if (!catalog) {
     return <h3>Ошибка загрузки каталога</h3>
   }
@@ -32,7 +37,6 @@ export const ProductGallery = ({ catalog }: ProductGalleryProps) => {
           :
           <h4>Ничего не найдено</h4>
       }
-
     </div>
   )
 }

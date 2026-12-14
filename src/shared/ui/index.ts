@@ -1,7 +1,6 @@
 export { Button } from './Button/Button'
 export { Text, type TextProps } from './Text/Text'
 export { Input } from './Input/Input'
-export { SearchInput } from './SearchInput/SearchInput'
 export { Checkbox } from './Checkbox/Checkbox'
 export { Radio } from './Radio/Radio'
 export { SizeSelector } from './SizeSelector/SizeSelector'

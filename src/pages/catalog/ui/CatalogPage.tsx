@@ -4,6 +4,7 @@ import { CatalogFilters } from '@/widgets/catalog-filters'
 import { useCatalog, type CatalogFiltersValues } from '@/entities/catalog'
 import { useState } from 'react'
 import { ProductGallery } from '@/widgets/product-gallery'
+import { useSearch } from '@/features/search'
 
 const initialFilters: CatalogFiltersValues = {
   category: 'AllClothes',
@@ -16,7 +17,9 @@ const initialFilters: CatalogFiltersValues = {
 export const CatalogPage = () => {
   const [filters, setFilters] = useState(initialFilters)
 
-  const { catalog } = useCatalog(filters)
+  const { search } = useSearch()
+
+  const { catalog, isLoading } = useCatalog(filters, search)
 
   return (
     <div className="page catalog-page">
@@ -31,7 +34,7 @@ export const CatalogPage = () => {
       <SepparatorLine />
       <div className='catalog__bottom'>
         <CatalogFilters onApply={setFilters} />
-        <ProductGallery catalog={catalog}/>
+        <ProductGallery catalog={catalog} isLoading={isLoading} />
       </div>
     </div>
   )

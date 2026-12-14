@@ -4,12 +4,15 @@ import './styles/variables.css'
 import { AuthProvider } from '@/entities/session'
 import { StrictMode } from 'react'
 import { AppRouter } from './router'
+import { SearchProvider } from '@/features/search'
 
 function App() {
   return (
     <StrictMode>
       <AuthProvider>
-        <AppRouter />
+        <SearchProvider>
+          <AppRouter />
+        </SearchProvider>
       </AuthProvider>
     </StrictMode>
   )
