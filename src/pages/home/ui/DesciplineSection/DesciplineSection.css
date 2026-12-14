@@ -1,0 +1,43 @@
+.descipline-section {
+  padding: 156px 0;
+}
+
+.descipline-section__line {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin: 12px 0 40px 0;
+}
+
+.descipline-section__cards {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.descipline-section__card {
+  transition: all var(--transition-fast);
+  width: 100%;
+}
+
+.descipline-section__card h4 {
+  margin: 24px 0 8px 0;
+}
+
+.descipline-section__card img {
+  transition: all var(--transition-fast);
+  width: 100%;
+}
+
+.descipline-section__card:hover {
+  cursor: pointer;
+  transform: translateY(-4px);
+}
+
+.descipline-section__card-image {
+  overflow: hidden;
+}
+
+.descipline-section__card:hover img {
+  transform: scale(1.025);
+}
