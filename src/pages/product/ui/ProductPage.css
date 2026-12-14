@@ -1,4 +1,4 @@
-.product-page {
+.product-page__info {
   display: flex;
   justify-content: space-between;
   gap: 80px;
@@ -7,6 +7,7 @@
 .product-page__content {
   display: flex;
   justify-content: space-between;
+  min-width: 680px;
 }
 
 .product-page__information {
@@ -14,4 +15,9 @@
   flex-direction: column;
   max-width: 680px;
   gap: 32px;
+}
+
+.product-page__nav {
+  margin-bottom: 40px;
+  display: block;
 }
