@@ -6,7 +6,7 @@ import { getCatalog } from "../api/getCatalog";
 export const useCatalog = (
   filters: CatalogFiltersValues,
   search: string = '',
-  page: number = 1
+  page: number = 1,
 ) => {
   const [catalog, setCatalog] = useState<CatalogData | null>(null)
   const [isLoading, setIsLoading] = useState(false)

@@ -36,7 +36,7 @@ export const CatalogFilters = ({ onApply }: CatalogFiltersProps) => {
 
   const submitFilters = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault()
-    
+
     onApply({
       category,
       size: selectedSize,
@@ -44,6 +44,7 @@ export const CatalogFilters = ({ onApply }: CatalogFiltersProps) => {
       maxPrice: priceRange.max,
       type
     })
+    scrollTo({ 'top': 80, "behavior": 'smooth' })
   }
 
   return (

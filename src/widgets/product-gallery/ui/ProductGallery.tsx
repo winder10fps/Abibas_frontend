@@ -4,7 +4,7 @@ import './ProductGallery.css'
 import { ProductCard } from "@/entities/product"
 
 type ProductGalleryProps = {
-  catalog: CatalogData | null
+  catalog: CatalogData
   isLoading: boolean
 }
 
@@ -20,13 +20,13 @@ export const ProductGallery = ({ catalog, isLoading }: ProductGalleryProps) => {
   return (
     <div className="product-gallery">
       <Text className="product-gallery__showed" color="foreground">
-        Показано вещей: {catalog?.countItems}
+        Найдено вещей: {catalog.countItems}
       </Text>
       {
-        catalog?.countItems && catalog.countItems > 0 ?
+        catalog.countItems && catalog.countItems > 0 ?
           <div className="product-gallery__cards">
             {
-              catalog?.catalogDto?.map((product) => (
+              catalog.catalogDto?.map((product) => (
                 <ProductCard
                   key={product.id}
                   product={product}

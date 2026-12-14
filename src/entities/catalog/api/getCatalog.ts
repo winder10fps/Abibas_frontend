@@ -1,15 +1,17 @@
 import { api } from "@/shared/api";
 import type { CatalogData, CatalogFiltersValues } from "../model/types";
+import { CATALOG_PAGE_SIZE } from "@/shared/constans";
 
 
 export const getCatalog = async (
   filters: CatalogFiltersValues,
   page = 1,
-  search = ''
+  search = '',
 ): Promise<CatalogData> => {
   const { data } = await api.get('/catalog', {
     params: {
       Page: page,
+      Size: CATALOG_PAGE_SIZE,
       Search: search,
       CurrentCategory: filters.category,
       CurrentType: filters.type,
@@ -18,6 +20,5 @@ export const getCatalog = async (
       MaxPrice: filters.maxPrice
     }
   })
-
   return data
 }
