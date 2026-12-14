@@ -1,8 +1,9 @@
 import { SepparatorLine, Text } from '@/shared/ui'
 import './CatalogPage.css'
 import { CatalogFilters } from '@/widgets/catalog-filters'
-import type { CatalogFiltersValues } from '@/entities/catalog'
+import { useCatalog, type CatalogFiltersValues } from '@/entities/catalog'
 import { useState } from 'react'
+import { ProductGallery } from '@/widgets/product-gallery'
 
 const initialFilters: CatalogFiltersValues = {
   category: 'AllClothes',
@@ -15,6 +16,7 @@ const initialFilters: CatalogFiltersValues = {
 export const CatalogPage = () => {
   const [filters, setFilters] = useState(initialFilters)
 
+  const { catalog } = useCatalog(filters)
 
   return (
     <div className="page catalog-page">
@@ -27,9 +29,9 @@ export const CatalogPage = () => {
         </div>
       </div>
       <SepparatorLine />
-      <CatalogFilters onApply={setFilters} />
-      <div className="catalog__content">
-
+      <div className='catalog__bottom'>
+        <CatalogFilters onApply={setFilters} />
+        <ProductGallery catalog={catalog}/>
       </div>
     </div>
   )

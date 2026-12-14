@@ -18,3 +18,12 @@ export type CatalogProductDTO = {
   colorItem: ProductColor,
   tags: string[]
 }
+
+
+export type CatalogData = {
+  catalogDto: CatalogProductDTO[],
+  countItems: number,
+  totalPages: number,
+  currentPage: number,
+  pageSize: number
+}

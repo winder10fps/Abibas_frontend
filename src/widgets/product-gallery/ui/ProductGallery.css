@@ -1,0 +1,16 @@
+.product-gallery {
+  width: 100%;
+}
+
+.product-gallery__showed {
+  display: block;
+  margin-top: 6px;
+  margin-bottom: 32px;
+}
+
+.product-gallery__cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px 24px;
+  justify-content: center;
+}

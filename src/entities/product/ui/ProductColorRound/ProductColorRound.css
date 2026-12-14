@@ -1,6 +1,5 @@
 .product__color-round {
-  width: 26px;
-  height: 26px;
+
   border-radius: 50%;
 }
 
@@ -18,4 +17,14 @@
 .product__color-round.gray {
   background-color: var(--color-secondary);
   border: var(--border-foreground)
+}
+
+.product__color-round.big {
+  width: 26px;
+  height: 26px;
+}
+
+.product__color-round.small {
+  width: 14px;
+  height: 14px;
 }

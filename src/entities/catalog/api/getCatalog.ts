@@ -1,23 +1,14 @@
 import { api } from "@/shared/api";
-import type { CatalogFiltersValues, CatalogProductDTO } from "../model/types";
-
-
-type CatalogResponse = {
-  catalogDTO: CatalogProductDTO[],
-  countItems: number,
-  totalPages: number,
-  currentPage: number,
-  pageSize: number
-}
+import type { CatalogData, CatalogFiltersValues } from "../model/types";
 
 
 export const getCatalog = async (
   filters: CatalogFiltersValues,
   page = 1,
   search = ''
-): Promise<CatalogResponse> => {
+): Promise<CatalogData> => {
   console.log('ddd');
-  
+
   const { data } = await api.get('/catalog', {
     params: {
       Page: page,

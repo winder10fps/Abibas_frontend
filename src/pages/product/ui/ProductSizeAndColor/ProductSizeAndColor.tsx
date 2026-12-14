@@ -21,7 +21,7 @@ export const ProductSizeAndColor = ({
     <div className='product__size-and-color'>
       <div className='product__color'>
         <Text>Цвет — {product.color}</Text>
-        <ProductColorRound color={product.color} />
+        <ProductColorRound size='big' color={product.color} />
       </div>
       <div className="product__sizes">
         <div className="product__sizes-top">
