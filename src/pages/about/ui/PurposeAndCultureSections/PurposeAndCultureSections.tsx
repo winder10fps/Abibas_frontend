@@ -30,7 +30,12 @@ export const PurposeAndCultureSections = () => {
           <h3>Обычные спортсмены. Общие стремления.</h3>
           <Text color="foreground">Подиум не требуется. Мы разрабатываем дизайн вместе с бегунами, тяжелоатлетами и просто теми, кто постоянно приходит на тренировки.</Text>
           <Text color="foreground">Проверено в реальных условиях. Доработано на основе честной обратной связи. Создано, чтобы занять достойное место в вашей программе.</Text>
-          <Button type="button" variant="secondary" onClick={() => navigate(ROUTES.APPROACH)}>НАШ ПОДХОД →</Button>
+          <Button
+            type="button"
+            variant="secondary"
+            onClick={() => navigate(ROUTES.APPROACH)}>
+            НАШ ПОДХОД →
+          </Button>
         </div>
         <div className="p-c-section__img">
           <Text size="mini">Спортивная культура</Text>

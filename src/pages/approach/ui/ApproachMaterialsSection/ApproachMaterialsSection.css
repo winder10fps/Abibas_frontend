@@ -1,0 +1,10 @@
+.approach-materials {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 48px;
+}
+
+.approach-materials h4 {
+  margin: 12px 0;
+}

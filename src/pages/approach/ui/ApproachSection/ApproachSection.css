@@ -1,0 +1,27 @@
+.approach-section {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 48px 0;
+}
+
+.aproach-section__card {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.aproach-section__card-number {
+  font-family: var(--second-family);
+  font-weight: 700;
+  font-size: 70px;
+  line-height: 102%;
+  letter-spacing: -0.03em;
+  color: var(--color-accent);
+}
+
+.aproach-section__card-bottom {
+  background: var(--color-dark);
+  padding: 16px;
+}

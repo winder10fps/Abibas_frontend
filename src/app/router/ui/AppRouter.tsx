@@ -14,6 +14,7 @@ import { NotFoundPage } from "@/pages/not-found";
 import { ProductPage } from "@/pages/product";
 import { CatalogPage } from "@/pages/catalog";
 import { AboutPage } from "@/pages/about";
+import { ApproachPage } from "@/pages/approach";
 
 
 const router = createBrowserRouter([
@@ -53,9 +54,15 @@ const router = createBrowserRouter([
         path: ROUTES.CATALOG,
         element: <CatalogPage />
       },
+
+      // инфо страницы
       {
         path: ROUTES.ABOUT,
         element: <AboutPage />
+      },
+      {
+        path: ROUTES.APPROACH,
+        element: <ApproachPage />
       },
 
       // без логина не открыть

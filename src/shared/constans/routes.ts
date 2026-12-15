@@ -6,7 +6,8 @@ export const ROUTES = {
   CART: '/cart',
 
   ABOUT: '/about',
-  APPROACH: '/approach'
+  APPROACH: '/approach',
+  MATERIALS: '/materials',
 } as const
 
 

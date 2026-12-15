@@ -1,6 +1,7 @@
 import { Button, CustomLink, Input, Logo, Text } from "@/shared/ui"
 import './Footer.css'
 import { useState, type SubmitEvent } from "react"
+import { ROUTES } from "@/shared/constans"
 
 export const Footer = () => {
   const [email, setEmail] = useState('')
@@ -33,7 +34,7 @@ export const Footer = () => {
         </div>
         <div className="footer-top__nav-column">
           <h5>О НАС</h5>
-          <CustomLink to='/'>Наш подход</CustomLink>
+          <CustomLink to={ROUTES.APPROACH}>Наш подход</CustomLink>
           <CustomLink to='/'>Материалы</CustomLink>
           <CustomLink to='https://vk.ru' target="_blank">Сообщество</CustomLink>
         </div>
