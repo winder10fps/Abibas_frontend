@@ -1,0 +1,17 @@
+.to-top-button {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  transition: all var(--transition-fast);
+  border-radius: 2px;
+}
+
+.to-top-button:hover {
+  background-color: var(--color-secondary);
+}
+
+.to-top-button img{
+  transform: rotate(-90deg);
+}

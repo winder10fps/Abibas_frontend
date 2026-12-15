@@ -1,5 +1,5 @@
 .layout {
-
+  position: relative;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -9,3 +9,4 @@
   flex: 1;
   margin: 0 calc(80 / 1920 * 100%);
 }
+
