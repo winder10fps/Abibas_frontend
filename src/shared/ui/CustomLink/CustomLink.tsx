@@ -14,10 +14,11 @@ export const CustomLink = ({
   color = 'foreground',
   size = 'default',
   children,
-  target = '_self'
+  target = '_self',
+  className
 }: CustomLink) => {
   return (
-    <Link to={to} className='custom-link' target={target}>
+    <Link to={to} className={`custom-link ${className}`} target={target}>
       <Text color={color} size={size}>{children}</Text>
     </Link>
   )

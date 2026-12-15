@@ -44,7 +44,7 @@ export const useCatalog = (
     return () => {
       isCancelled = true
     }
-  }, [filters, search, page])
+  }, [filters, search, page, pageSize])
 
 
   return {

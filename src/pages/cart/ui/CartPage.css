@@ -1,0 +1,11 @@
+.cart-page__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cart-page__catalog-link .text{
+  display: block;
+  width: fit-content;
+  margin-left: auto;
+}
