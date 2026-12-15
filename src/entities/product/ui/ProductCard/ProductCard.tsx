@@ -19,7 +19,14 @@ export const ProductCard = ({ product }: ProductCardProps) => {
   return (
     <div className="product-card" onClick={goToProductPage}>
       <div className="product-card__image">
-        <img src={product.imageURL} alt="preview" />
+        <img
+          src={product.imageURL}
+          alt="preview"
+          onError={(e) => {
+            e.currentTarget.onerror = null
+            e.currentTarget.src = '/images/tshirt.png'
+          }}
+        />
       </div>
       <div className="product-card__top">
         <h5>{product.title}</h5>
