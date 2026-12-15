@@ -43,7 +43,11 @@ export const CatalogPage = () => {
   const { catalog, isLoading } = useCatalog(filters, search, page)
 
   if (!catalog) {
-    return <h3>Ошибка загрузки</h3>
+    return (
+      <div className='page'>
+        <h3>Ошибка загрузки.</h3>
+      </div>
+    )
   }
 
   return (

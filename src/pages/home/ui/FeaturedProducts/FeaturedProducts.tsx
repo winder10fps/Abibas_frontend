@@ -16,6 +16,8 @@ const featuresPageSize = 4
 export const FeaturedProducts = () => {
   const { catalog } = useCatalog(featuredFirlers, '', 1, featuresPageSize)
 
+  if (!catalog) return
+
   return (
     <section className="featured-products" >
       <Text size="mini" color="accent">02 / ПОВСЕДНЕВНЫЙ АРСЕНАЛ</Text>
