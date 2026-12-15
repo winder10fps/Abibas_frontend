@@ -1,0 +1,52 @@
+.p-c-section {
+  display: grid;
+  align-items: center;
+  gap: 48px;
+  margin: 48px 0;
+}
+
+.purpose-section {
+    grid-template-columns: 1fr 400px;
+}
+
+.culture-section {
+    grid-template-columns: 400px 1fr;
+}
+
+.p-c-section__text {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 400px;
+}
+
+.p-c-section__text .button {
+  width: fit-content;
+}
+
+.p-c-section img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.p-c-section__img {
+  position: relative;
+}
+
+.p-c-section__img .text{
+  position: absolute;
+  bottom: 34px;
+  left: 24px;
+}
+
+.p-c-section__img .text::before{
+  display: block;
+  content: '';
+  width: 32px;
+  height: 2px;
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  background-color: var(--color-accent);
+}

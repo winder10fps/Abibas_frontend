@@ -1,0 +1,19 @@
+.principle-section {
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+  margin-top: 78px;
+}
+
+.principle-section__card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-top: var(--border-secondary);
+  width: 100%;
+  padding-top: 24px;
+}
+
+.principle-section__card h5 {
+  color: var(--color-accent)
+}

@@ -13,6 +13,7 @@ import { AUTH_ROUTES, ROUTES } from "@/shared/constans";
 import { NotFoundPage } from "@/pages/not-found";
 import { ProductPage } from "@/pages/product";
 import { CatalogPage } from "@/pages/catalog";
+import { AboutPage } from "@/pages/about";
 
 
 const router = createBrowserRouter([
@@ -51,6 +52,10 @@ const router = createBrowserRouter([
       {
         path: ROUTES.CATALOG,
         element: <CatalogPage />
+      },
+      {
+        path: ROUTES.ABOUT,
+        element: <AboutPage />
       },
 
       // без логина не открыть

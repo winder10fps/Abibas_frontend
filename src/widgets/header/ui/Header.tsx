@@ -16,7 +16,7 @@ export const Header = () => {
         <nav className="header-nav">
           <RouterLink to={ROUTES.HOME}>Главная</RouterLink>
           <RouterLink to={ROUTES.CATALOG}>Каталог</RouterLink>
-          <RouterLink to={ROUTES.APPROACH}>Наш подход</RouterLink>
+          <RouterLink to={ROUTES.ABOUT}>О нас</RouterLink>
         </nav>
   
         <SearchInput
