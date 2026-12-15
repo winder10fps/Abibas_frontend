@@ -26,7 +26,7 @@ export const ProductSizeAndColor = ({
       <div className="product__sizes">
         <div className="product__sizes-top">
           <Text>Размеры</Text>
-          <CustomLink color='accent' size='mini' to={ROUTES.HOME}>
+          <CustomLink color='accent' size='mini' to={ROUTES.SIZES}>
             Таблица размеров →
           </CustomLink>
         </div>

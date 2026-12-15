@@ -1,0 +1,13 @@
+.cut-section {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 48px;
+}
+
+.cut-section__card {
+  width: 100%;
+}
+
+.cut-section__card h6{
+  margin-bottom: 12px;
+}

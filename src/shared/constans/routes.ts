@@ -8,6 +8,7 @@ export const ROUTES = {
   ABOUT: '/about',
   APPROACH: '/approach',
   MATERIALS: '/materials',
+  SIZES: '/sizes',
 } as const
 
 

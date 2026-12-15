@@ -1,0 +1,18 @@
+.custom-table {
+  width: 100%;
+}
+
+.custom-table thead th {
+  text-transform: uppercase;
+  font-weight: 400;
+  text-align: start;
+  padding: 20px;
+}
+
+.custom-table tbody tr td {
+  padding: 20px;
+}
+
+.custom-table__row.odd {
+  background-color: var(--color-dark);
+}

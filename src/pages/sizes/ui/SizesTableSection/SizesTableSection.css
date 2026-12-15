@@ -1,0 +1,30 @@
+.sizes-table {
+  margin: 48px 0;
+}
+
+
+.sizes-table-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 64px;
+}
+
+.sizes-table__instructions {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 320px;
+}
+
+.sizes-table__instruction {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sizes-table__table {
+  width: 100%;
+}
+.sizes-table__table table {
+  margin-bottom: 24px;
+}

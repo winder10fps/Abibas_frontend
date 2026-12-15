@@ -28,7 +28,7 @@ export const Footer = () => {
         <div className="footer-top__nav-column">
           <h5>ПОДДЕРЖКА</h5>
           <CustomLink to='/'>Доставка и возврат</CustomLink>
-          <CustomLink to='/'>Таблица размеров</CustomLink>
+          <CustomLink to={ROUTES.SIZES}>Таблица размеров</CustomLink>
           <CustomLink to='/'>Инструкции по уходу</CustomLink>
           <CustomLink to='/'>Связаться с нами</CustomLink>
         </div>

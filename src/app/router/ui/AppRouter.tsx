@@ -15,6 +15,7 @@ import { ProductPage } from "@/pages/product";
 import { CatalogPage } from "@/pages/catalog";
 import { AboutPage } from "@/pages/about";
 import { ApproachPage } from "@/pages/approach";
+import { SizesPage } from "@/pages/sizes";
 
 
 const router = createBrowserRouter([
@@ -63,6 +64,10 @@ const router = createBrowserRouter([
       {
         path: ROUTES.APPROACH,
         element: <ApproachPage />
+      },
+      {
+        path: ROUTES.SIZES,
+        element: <SizesPage />
       },
 
       // без логина не открыть
