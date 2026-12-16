@@ -5,6 +5,7 @@ import type { ComponentPropsWithRef } from 'react'
 type StepperProps = ComponentPropsWithRef<'div'> & {
   quantity: number
   maxQuantity: number
+  minQuantity: number 
   onIncrease: () => void
   onDecrease: () => void
 }
@@ -14,14 +15,18 @@ export const Stepper = ({
   maxQuantity,
   onIncrease,
   onDecrease,
-  className
+  className,
+  minQuantity
 }: StepperProps) => {
   return (
-    <div className={`stepper ${className}`}>
+    <div
+      className={`stepper ${className}`}
+      onClick={(e) => e.stopPropagation()}
+    >
       <button
         className='stepper-button'
         onClick={() => onDecrease()}
-        disabled={quantity < 1}
+        disabled={quantity <= minQuantity}
       >
         <Text color='light' size='big'>−</Text>
       </button>

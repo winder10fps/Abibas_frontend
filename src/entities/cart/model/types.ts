@@ -7,6 +7,7 @@ export type CartItem = {
   title: string,
   price: number,
   quantity: number,
+  stockQuantity: number
   selectedSize: ProductSize,
   selectedColor: ProductColor,
   imageUrl: string,

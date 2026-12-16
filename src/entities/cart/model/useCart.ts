@@ -2,6 +2,8 @@ import { useEffect, useState } from "react"
 import type { Cart } from "./types"
 import { getCart } from "../api/getCart"
 import { removeFromCart } from "../api/removeFromCart"
+import { changeCartItem } from "../api/changeCartItem"
+import { isAxiosError } from "axios"
 
 export const useCart = () => {
   const [cart, setCart] = useState<Cart | null>(null)
@@ -69,11 +71,39 @@ export const useCart = () => {
   }
 
 
+  const chengeCartItem = async (cartItemId: number, newQuantity: number) => {
+    try {
+      await changeCartItem(cartItemId, newQuantity)
+
+      setCart(prev => {
+        if (!prev) return prev
+
+        return {
+          cartItems: prev.cartItems.map(item =>
+            item.cartItemId === cartItemId
+              ? { ...item, quantity: newQuantity }
+              : item
+          )
+        }
+      })
+    }
+    catch (httpError) {
+      if (isAxiosError(httpError)) {
+        if (httpError.status === 400)
+          alert(httpError.response?.data)
+      }
+      else {
+        alert('Ошибка изменения количества товара')
+      }
+    }
+  }
+
+
   const getCartAmount = () => {
     let amount = 0;
 
     cart?.cartItems.forEach(el => {
-      amount += el.price
+      amount += el.price * el.quantity
     });
 
     return amount
@@ -86,6 +116,7 @@ export const useCart = () => {
     isErrored,
     cartLength: cart?.cartItems.length ?? 0,
     cartAmount: getCartAmount(),
-    removeCartItem
+    removeCartItem,
+    chengeCartItem
   }
 }

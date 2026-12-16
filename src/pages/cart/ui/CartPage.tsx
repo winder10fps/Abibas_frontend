@@ -5,7 +5,7 @@ import { ROUTES } from "@/shared/constans"
 import { CartOrder } from "@/widgets/cart-order"
 
 export const CartPage = () => {
-  const { cart, removeCartItem, cartLength, cartAmount } = useCart()
+  const { cart, removeCartItem, cartLength, cartAmount, chengeCartItem } = useCart()
 
   return (
     <div className="cart-page page">
@@ -22,7 +22,7 @@ export const CartPage = () => {
       </CustomLink>
       <SepparatorLine />
       <div className="cart-page__content">
-        <CartProductTable cart={cart} removeCartItem={removeCartItem} />
+        <CartProductTable cart={cart} removeCartItem={removeCartItem} changeCartItem={chengeCartItem} />
         <CartOrder cartLength={cartLength} cartAmount={cartAmount} />
       </div>
     </div>
