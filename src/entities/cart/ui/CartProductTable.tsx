@@ -1,31 +1,42 @@
 import { Stepper, Text } from "@/shared/ui"
-import type { CartItem } from "../model/types"
+import type { Cart } from "../model/types"
 import './CartProductTable.css'
+import { useNavigate } from "react-router-dom"
+import { ROUTES } from "@/shared/constans"
 
 type CartProductTable = {
-  cartItems: CartItem[] | null
+  cart: Cart | null,
+  removeCartItem: (cartItemId: number) => void
 }
 
-export const CartProductTable = ({ cartItems }: CartProductTable) => {
-  if (!cartItems) {
+export const CartProductTable = ({ cart, removeCartItem }: CartProductTable) => {
+  const navigate = useNavigate()
+
+  if (!cart?.cartItems || cart.cartItems.length < 1) {
     return (
-        <h4>Корзина пуста.</h4>
+      <h4 className="error-heading">Корзина пуста.</h4>
     )
   }
 
   return (
     <table className="cart-product-table">
       <thead>
-        <th><Text color="foreground">ПРОДУКТ</Text></th>
-        <th><Text color="foreground">ЦЕНА</Text></th>
-        <th><Text color="foreground">КОЛИЧЕСТВО</Text></th>
-        <th><Text color="foreground">ИТОГО</Text></th>
-        <th></th>
+        <tr>
+          <th><Text color="foreground">ПРОДУКТ</Text></th>
+          <th><Text color="foreground">ЦЕНА</Text></th>
+          <th><Text color="foreground">КОЛИЧЕСТВО</Text></th>
+          <th><Text color="foreground">ИТОГО</Text></th>
+          <th></th>
+        </tr>
       </thead>
       <tbody>
         {
-          cartItems?.map((item) => (
-            <tr className="cart-product-table__row">
+          cart.cartItems?.map((item) => (
+            <tr
+              className="cart-product-table__row"
+              key={item.cartItemId}
+              onClick={() => navigate(ROUTES.PRODUCT(item.productItemId))}
+            >
               <td className="cart-product-table__product-info">
                 <img
                   src={item.imageUrl}
@@ -56,11 +67,12 @@ export const CartProductTable = ({ cartItems }: CartProductTable) => {
                   onDecrease={() => { }}
                 />
               </td>
+              <td><Text size="big">{(item.quantity * item.price).toLocaleString()} ₽</Text> </td>
               <td>
-                <Text size="big">{(item.quantity * item.price).toLocaleString()} ₽</Text>
-              </td>
-              <td>
-                <button className="cart-product-table__remove">
+                <button
+                  className="cart-product-table__remove"
+                  onClick={() => removeCartItem(item.cartItemId)}
+                >
                   <img src="/icons/remove.svg" alt="" />
                 </button>
               </td>

@@ -82,3 +82,7 @@ h6 {
   letter-spacing: -2px !important;
   font-weight: 700 !important;
 }
+
+.error-heading {
+  width: 100%;
+}

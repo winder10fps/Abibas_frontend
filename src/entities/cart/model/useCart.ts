@@ -1,10 +1,9 @@
 import { useEffect, useState } from "react"
 import type { Cart } from "./types"
 import { getCart } from "../api/getCart"
+import { removeFromCart } from "../api/removeFromCart"
 
-export const useCart = (
-
-) => {
+export const useCart = () => {
   const [cart, setCart] = useState<Cart | null>(null)
   const [isLoading, setIsLoading] = useState(false)
   const [isErrored, setIsErrored] = useState(false)
@@ -41,6 +40,35 @@ export const useCart = (
     }
   }, [])
 
+
+  const removeCartItem = async (id: number) => {
+    if (!confirm('Вы уверены, что хотите удалить товар из корзины?'))
+      return
+
+    setIsLoading(true)
+
+    try {
+      await removeFromCart(id)
+
+      setCart(prev => {
+        if (!prev) return prev
+
+        return {
+          ...prev,
+          cartItems: prev?.cartItems
+            .filter(item => item.cartItemId !== id)
+        }
+      })
+    }
+    catch {
+      alert('Ошибка при удалении товара из корзины, попробуйте еще раз')
+    }
+    finally {
+      setIsLoading(false)
+    }
+  }
+
+
   const getCartAmount = () => {
     let amount = 0;
 
@@ -57,6 +85,7 @@ export const useCart = (
     isLoading,
     isErrored,
     cartLength: cart?.cartItems.length ?? 0,
-    cartAmount: getCartAmount()
+    cartAmount: getCartAmount(),
+    removeCartItem
   }
 }

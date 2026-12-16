@@ -1,11 +1,14 @@
-import { useCart } from "@/entities/cart"
 import { Button, SepparatorLine, Text } from "@/shared/ui"
 import './CartOrder.css'
 import { useNavigate } from "react-router-dom"
 import { ROUTES } from "@/shared/constans"
 
-export const CartOrder = () => {
-    const { cartLength, cartAmount } = useCart()
+type CartOrderProps = {
+    cartLength: number,
+    cartAmount: number
+}
+
+export const CartOrder = ({ cartLength, cartAmount }: CartOrderProps) => {
     const navigate = useNavigate()
 
     return (
