@@ -18,7 +18,7 @@ export const useCart = (
 
       try {
         const data = await getCart()
-        
+
         if (data && !isCancelled)
           setCart(data.cartResponse)
       }
@@ -41,10 +41,22 @@ export const useCart = (
     }
   }, [])
 
+  const getCartAmount = () => {
+    let amount = 0;
+
+    cart?.cartItems.forEach(el => {
+      amount += el.price
+    });
+
+    return amount
+  }
+
+
   return {
     cart,
     isLoading,
     isErrored,
-    cartLength: cart?.cartItems.length ?? 0
+    cartLength: cart?.cartItems.length ?? 0,
+    cartAmount: getCartAmount()
   }
 }

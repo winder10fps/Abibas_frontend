@@ -1,0 +1,28 @@
+.cart-order-wrapper {
+    width: 30%;
+}
+
+.cart-order {
+    padding: 32px;
+    border: var(--border-secondary);
+    background-color: var(--color-dark);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-height: 468px;
+    margin-bottom: 24px;
+}
+
+.cart-order__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cart-order__security {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    align-items: center;
+    max-width: 490px;
+}

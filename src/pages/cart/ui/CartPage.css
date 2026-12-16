@@ -8,4 +8,15 @@
   display: block;
   width: fit-content;
   margin-left: auto;
+  margin-bottom: 48px;
+}
+
+.cart-page__content {
+  display: flex;
+  justify-content: space-between;
+  gap: 64px;
+}
+
+.cart-page__content {
+  margin-top: 48px;
 }

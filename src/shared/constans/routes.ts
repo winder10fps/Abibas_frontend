@@ -4,6 +4,7 @@ export const ROUTES = {
   CATALOG: '/catalog',
   PRODUCT: (id: string | number = ':id') => `/product/${id}`,
   CART: '/cart',
+  CHECKOUT: '/checkout',
 
   ABOUT: '/about',
   APPROACH: '/approach',
