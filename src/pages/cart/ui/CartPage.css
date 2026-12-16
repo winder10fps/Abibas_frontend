@@ -4,7 +4,7 @@
   gap: 16px;
 }
 
-.cart-page__catalog-link .text{
+.cart-page__catalog-link{
   display: block;
   width: fit-content;
   margin-left: auto;
