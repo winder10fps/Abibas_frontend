@@ -1,6 +1,8 @@
 :root {
   background-color: var(--color-background);
   overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-secondary) var(--color-dark);
 }
 
 /* заголовки */
