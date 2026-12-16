@@ -12,6 +12,7 @@ export type CartItem = {
   selectedColor: ProductColor,
   imageUrl: string,
   inStock: boolean,
+  isFreeShipping: boolean
   productItem: Product | null
 }
 

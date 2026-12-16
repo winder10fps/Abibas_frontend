@@ -1,8 +1,7 @@
 import type { Product, ProductSize } from '@/entities/product'
 import { Button, Stepper, Text } from '@/shared/ui'
-import { useState } from 'react'
 import './AddProductToCart.css'
-import { addProductToCartRequest } from '../api/addProductToCartRequest'
+import { useCart } from '@/entities/cart'
 
 type AddProductToCartProps = {
   selectedSize: ProductSize,
@@ -10,17 +9,18 @@ type AddProductToCartProps = {
 }
 
 export const AddProductToCart = ({ selectedSize, product }: AddProductToCartProps) => {
-  const [quantity, setQuantity] = useState(0)
+  const { addCartItem, getProductInCart, chengeCartItem, removeCartItem } = useCart()
+
+  const productInCart = getProductInCart(product.id, selectedSize)
 
   const addButtonClick = async () => {
     try {
-      await addProductToCartRequest({
-        productId: product.id,
+      await addCartItem({
+        productItemId: product.id,
         quantity: 1,
         size: selectedSize,
         color: product.color
       })
-      setQuantity(1)
     }
     catch (error) {
       console.log(error);
@@ -30,7 +30,7 @@ export const AddProductToCart = ({ selectedSize, product }: AddProductToCartProp
   return (
     <div className='add-product-to-cart'>
       <div className="add-product-to-cart__top">
-        {quantity < 1 ?
+        {!productInCart ?
           <>
             <Button
               type='button'
@@ -44,20 +44,25 @@ export const AddProductToCart = ({ selectedSize, product }: AddProductToCartProp
           :
           <>
             <Stepper
-              quantity={quantity}
+              quantity={productInCart.quantity}
               className='add-product-to-cart__stepper'
-              maxQuantity={10}
+              minQuantity={0}
+              maxQuantity={productInCart.stockQuantity}
               onIncrease={() =>
-                //updateCart
-                setQuantity((prev) => prev + 1)
+                chengeCartItem(productInCart.cartItemId, productInCart.quantity + 1)
               }
-              onDecrease={
-                //updateCart
-                () => setQuantity((prev) => prev - 1)
+              onDecrease={() => {
+                if (productInCart.quantity - 1 === 0) {
+                  removeCartItem(productInCart.cartItemId)
+                }
+                else {
+                  chengeCartItem(productInCart.cartItemId, productInCart.quantity - 1)
+                }
+              }
               }
             />
             <div className='add-product-to-cart__text'>
-              В КОРЗИНЕ — {product.price * quantity} ₽
+              В КОРЗИНЕ — {productInCart.price * productInCart.quantity} ₽
             </div>
           </>
         }

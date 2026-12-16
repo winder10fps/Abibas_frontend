@@ -14,7 +14,6 @@ export const Pagination = ({
   onApply
 }: PaginationProps) => {
   if (catalogLength < 1) return
-  console.log(catalogLength)
   const handleNextClick = () => {
     onApply(page + 1)
     scrollTo({ 'top': 80, "behavior": 'smooth' })

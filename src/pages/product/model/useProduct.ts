@@ -21,9 +21,9 @@ export const useProduct = (id?: string) => {
       setIsNotFound(false);
 
       try {
-        const data = await getProductById(id);
+        const response = await getProductById(id);
         if (!isCancelled) {
-          setProduct(data);
+          setProduct(response);
         }
       } catch (error) {
         if (!isCancelled

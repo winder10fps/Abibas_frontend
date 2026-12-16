@@ -8,15 +8,47 @@
   display: block;
   width: fit-content;
   margin-left: auto;
-  margin-bottom: 48px;
+  margin-bottom: 64px;
 }
 
 .cart-page__content {
   display: flex;
   justify-content: space-between;
+  align-items: flex-start;
   gap: 64px;
+  position: relative;
 }
 
 .cart-page__content {
   margin-top: 48px;
+}
+
+
+.cart-page__content__left {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 28px;
+}
+
+.cart-page__content__left > .text {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cart-page__content__left > .text::before {
+  display: block;
+  content: '';
+  background-color: var(--color-accent);
+  width: 6px;
+  height: 6px;
+}
+
+.cart-page__content-note {
+  padding: 24px;
+  background-color: var(--color-dark);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }

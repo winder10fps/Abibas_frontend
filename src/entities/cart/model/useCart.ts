@@ -4,6 +4,8 @@ import { getCart } from "../api/getCart"
 import { removeFromCart } from "../api/removeFromCart"
 import { changeCartItem } from "../api/changeCartItem"
 import { isAxiosError } from "axios"
+import { addItemToCart, type AddCartItemRequest } from "../api/addItemToCart"
+import type { ProductSize } from "@/entities/product"
 
 export const useCart = () => {
   const [cart, setCart] = useState<Cart | null>(null)
@@ -44,9 +46,6 @@ export const useCart = () => {
 
 
   const removeCartItem = async (id: number) => {
-    if (!confirm('Вы уверены, что хотите удалить товар из корзины?'))
-      return
-
     setIsLoading(true)
 
     try {
@@ -99,6 +98,41 @@ export const useCart = () => {
   }
 
 
+  const addCartItem = async (addData: AddCartItemRequest) => {
+    try {
+      console.log(addData);
+
+      const response = await addItemToCart(addData)
+
+      if (response.message) {
+        const updatedCart = await getCart()
+        setCart(updatedCart.cartResponse)
+
+        return { success: true }
+      }
+    }
+    catch (httpError) {
+      if (isAxiosError(httpError)) {
+        alert(httpError.response?.data)
+      }
+      else {
+        alert('Не удалось добавитьп родукт в корзину')
+      }
+    }
+  }
+
+
+  const getProductInCart = (
+    productId: number,
+    productSize: ProductSize
+  ) => {
+    return cart?.cartItems.find(item =>
+      item.productItemId === productId &&
+      item.selectedSize === productSize
+    )
+  }
+
+
   const getCartAmount = () => {
     let amount = 0;
 
@@ -110,6 +144,9 @@ export const useCart = () => {
   }
 
 
+  const isFreeDelivery = cart?.cartItems.every(item => item.isFreeShipping)
+
+  
   return {
     cart,
     isLoading,
@@ -117,6 +154,9 @@ export const useCart = () => {
     cartLength: cart?.cartItems.length ?? 0,
     cartAmount: getCartAmount(),
     removeCartItem,
-    chengeCartItem
+    chengeCartItem,
+    addCartItem,
+    getProductInCart,
+    isFreeDelivery
   }
 }

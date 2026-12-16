@@ -2,13 +2,20 @@ import { Button, SepparatorLine, Text } from "@/shared/ui"
 import './CartOrder.css'
 import { useNavigate } from "react-router-dom"
 import { ROUTES } from "@/shared/constans"
+import { DELIVERY_PRICE } from "@/shared/constans/delivery"
 
 type CartOrderProps = {
     cartLength: number,
-    cartAmount: number
+    cartAmount: number,
+    deliveryPrice: number
 }
 
-export const CartOrder = ({ cartLength, cartAmount }: CartOrderProps) => {
+
+export const CartOrder = ({
+    cartLength,
+    cartAmount,
+    deliveryPrice = 0
+}: CartOrderProps) => {
     const navigate = useNavigate()
 
     return (
@@ -27,12 +34,18 @@ export const CartOrder = ({ cartLength, cartAmount }: CartOrderProps) => {
                 </div>
                 <div className="cart-order__row">
                     <Text color="foreground">Доставка</Text>
-                    <Text>Бесплатно</Text>
+                    <Text>
+                        {
+                            deliveryPrice === 0 ?
+                                'Бесплатно' :
+                                `${DELIVERY_PRICE.toLocaleString()} ₽`
+                        }
+                    </Text>
                 </div>
                 <SepparatorLine />
                 <div className="cart-order__row">
                     <h5>ИТОГО</h5>
-                    <h3>{cartAmount.toLocaleString()} ₽</h3>
+                    <h3>{(cartAmount + deliveryPrice).toLocaleString()} ₽</h3>
                 </div>
                 <Button
                     type="button"

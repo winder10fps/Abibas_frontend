@@ -1,5 +1,7 @@
 .cart-order-wrapper {
     width: 30%;
+    position: sticky;
+    top: 24px;
 }
 
 .cart-order {

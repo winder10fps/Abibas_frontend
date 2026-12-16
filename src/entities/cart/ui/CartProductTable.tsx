@@ -80,7 +80,8 @@ export const CartProductTable = ({ cart, removeCartItem, changeCartItem }: CartP
                   className="cart-product-table__remove"
                   onClick={(e) => {
                     e.stopPropagation()
-                    removeCartItem(item.cartItemId)
+                    if (confirm('Вы уверены, что хотите удалить товар из корзины?'))
+                      removeCartItem(item.cartItemId)
                   }}
                 >
                   <img src="/icons/remove.svg" alt="" />
