@@ -35,7 +35,7 @@ export const CartPage = () => {
             removeCartItem={removeCartItem}
             changeCartItem={chengeCartItem}
           />
-          {isFreeDelivery &&
+          {isFreeDelivery && cartLength > 0 &&
             <Text size="mini">
               Ваш заказ подлежит бесплатной доставке.
             </Text>

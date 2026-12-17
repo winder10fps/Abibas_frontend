@@ -1,10 +1,11 @@
-import { Button, Input, Text } from "@/shared/ui"
+import { Button, Input, Modal, Text } from "@/shared/ui"
 import './ChangeUserInfoForm.css'
 import { validateChangeUserInfoForm, type ChangeUserInfoErrors } from "../model/validateChangeUserInfoForm"
 import { useState, type SubmitEvent } from "react"
 import { useAuth } from "@/entities/session"
 import { changeUserInfoRequest } from "../api/changeUserInfoRequest"
 import axios from "axios"
+
 
 export const ChangeUserInfoForm = () => {
     const { user, updateUser, logout } = useAuth()
@@ -19,6 +20,13 @@ export const ChangeUserInfoForm = () => {
     const [lastName, setLastName] = useState(user?.lastName ?? '')
     const [email, setEmail] = useState(user?.email ?? '')
     const [phoneNum, setPhoneNum] = useState(user?.phoneNum ?? '')
+
+
+    const [modalState, setModalState] = useState({
+        isOpen: false,
+        message: '',
+        shouldLogout: false
+    })
 
     if (user !== prevUser) {
         setPrevUser(user)
@@ -35,6 +43,18 @@ export const ChangeUserInfoForm = () => {
             setEmail(user.email)
             setPhoneNum(user.phoneNum)
         }
+    }
+
+
+    const handleModalClose = () => {
+        const shouldLogout = modalState.shouldLogout
+        setModalState({
+            isOpen: false,
+            message: '',
+            shouldLogout: false
+        })
+
+        if (shouldLogout) logout()
     }
 
     const handleChangeUserInfoFormSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
@@ -60,8 +80,11 @@ export const ChangeUserInfoForm = () => {
                 phoneNum
             })
             updateUser()
-            alert(message)
-            if (requiresLogin) logout()
+            setModalState({
+                isOpen: true,
+                message: message,
+                shouldLogout: requiresLogin
+            })
         }
         catch (httpError) {
             setDefaultInputs()
@@ -147,6 +170,22 @@ export const ChangeUserInfoForm = () => {
                     Изменения вступят в силу только для следующих заказов.
                 </Text>
             </div>
+            <Modal
+                title="Уведомление"
+                subtitle={modalState.message}
+                isOpen={modalState.isOpen}
+                onClose={handleModalClose}
+            >
+                <div className="change-user-info-form__modal-buttons">
+                    <Button
+                        type="button"
+                        variant="primary"
+                        onClick={handleModalClose}
+                    >
+                        ОК
+                    </Button>
+                </div>
+            </Modal>
         </form>
     )
 }

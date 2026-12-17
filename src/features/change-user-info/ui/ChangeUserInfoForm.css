@@ -16,3 +16,8 @@
     display: block;
     margin-bottom: 8px;
 }
+
+.change-user-info-form__modal-buttons {
+    display: flex;
+    justify-content: end;
+}

@@ -25,10 +25,16 @@ export const useCart = () => {
         if (data && !isCancelled)
           setCart(data.cartResponse)
       }
-      catch (error) {
+      catch (httpError) {
         if (!isCancelled) {
-          setIsErrored(true)
-          console.error(error);
+          if (isAxiosError(httpError))
+            if (httpError.status === 404) {
+              return
+            }
+            else {
+              setIsErrored(true)
+              console.error(httpError);
+            }
         }
       }
       finally {
@@ -100,8 +106,6 @@ export const useCart = () => {
 
   const addCartItem = async (addData: AddCartItemRequest) => {
     try {
-      console.log(addData);
-
       const response = await addItemToCart(addData)
 
       if (response.message) {
@@ -146,7 +150,7 @@ export const useCart = () => {
 
   const isFreeDelivery = cart?.cartItems.every(item => item.isFreeShipping)
 
-  
+
   return {
     cart,
     isLoading,
