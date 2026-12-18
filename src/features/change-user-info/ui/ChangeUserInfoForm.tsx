@@ -176,7 +176,7 @@ export const ChangeUserInfoForm = () => {
                 isOpen={modalState.isOpen}
                 onClose={handleModalClose}
             >
-                <div className="change-user-info-form__modal-buttons">
+                <div className="modal__bottom-buttons">
                     <Button
                         type="button"
                         variant="primary"

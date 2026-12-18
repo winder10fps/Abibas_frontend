@@ -37,6 +37,8 @@ export const AddProductToCart = ({ selectedSize, product }: AddProductToCartProp
               variant='primary'
               className='add-product-to-cart__button'
               onClick={addButtonClick}
+              disabled={product.stockQuantity < 1}
+
             >
               ДОБАВИТЬ В КОРЗИНУ — {product.price} ₽
             </Button>
@@ -67,11 +69,16 @@ export const AddProductToCart = ({ selectedSize, product }: AddProductToCartProp
           </>
         }
       </div>
-      <Text color='foreground' size='mini'>
-        В НАЛИЧИИ
-        {product.isFreeShipping && ' / Бесплатная доставка'}
-        {product.isFreeShippingAndReturns && ' / Бесплатный возврат в течение 30 дней'}
-      </Text>
+
+      {product.stockQuantity > 0 ?
+        <Text color='foreground' size='mini'>
+          В НАЛИЧИИ
+          {product.isFreeShipping && ' / Бесплатная доставка и возврат в течение 30 дней'}
+        </Text>
+        :
+        <Text color='foreground' size='mini'>НЕТ В НАЛИЧИИ</Text>
+      }
+
     </div>
   )
 }

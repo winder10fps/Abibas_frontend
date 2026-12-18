@@ -1,0 +1,48 @@
+.order-card {
+  display: flex;
+  flex-direction: column;
+  width: 328px;
+  padding: 24px;
+  gap: 20px;
+  background-color: var(--color-dark);
+  border: var(--border-secondary);
+  transition: all var(--transition-fast);
+}
+
+.order-card:hover {
+  border: var(--border-accent);
+  cursor: pointer;
+}
+
+.order-card:hover h6 {
+  color: var(--color-accent);
+}
+
+.order-card .status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.order-card .status::before {
+  display: block;
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+
+}
+
+.order-card .status.delivered::before {
+  background-color: var(--color-foreground);
+}
+
+.order-card .status.progress::before {
+  background-color: var(--color-accent);
+}
+
+.order-card__long-info {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}

@@ -23,10 +23,10 @@ export interface Product {
   description: string;
   shortDescription: string;
   quantity: number;
+  stockQuantity: number
   price: number;
   averageRating: number;
   isFreeShipping: boolean;
-  isFreeShippingAndReturns: boolean;
   currentCategory: string;
   color: ProductColor;
   productTypes: string[];

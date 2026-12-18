@@ -1,5 +1,5 @@
 import { useAuth } from "@/entities/session"
-import { Button, Modal, SepparatorLine, Text } from "@/shared/ui"
+import { ConfirmModal, SepparatorLine, Text } from "@/shared/ui"
 import './ProfileSidebar.css'
 import { convartDate } from "@/shared/lib"
 import { useState } from "react"
@@ -30,32 +30,12 @@ export const ProfileSidebar = () => {
                     выход
                 </Text>
             </button>
-            <Modal
-                title="Подтверждение"
-                subtitle='Вы уверены, что хотите выйти?'
+            <ConfirmModal
+                message="Вы уверены, что хотите выйти?"
                 isOpen={isModalOpen}
                 onClose={() => setIsModalOpen(false)}
-            >
-                <div className="change-user-info-form__modal-buttons">
-                    <Button
-                        type="button"
-                        variant="secondary"
-                        onClick={() => setIsModalOpen(false)}
-                    >
-                        Нет
-                    </Button>
-                    <Button
-                        type="button"
-                        variant="primary"
-                        onClick={() => {
-                            setIsModalOpen(false)
-                            logout()
-                        }}
-                    >
-                        Да
-                    </Button>
-                </div>
-            </Modal>
+                onConfirm={logout}
+            />
         </aside>
     )
 }

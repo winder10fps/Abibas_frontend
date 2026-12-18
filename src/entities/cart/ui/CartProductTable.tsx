@@ -119,7 +119,7 @@ export const CartProductTable = ({ cart, removeCartItem, changeCartItem }: CartP
         isOpen={modalState.isOpen}
         onClose={handleModalClose}
       >
-        <div className="change-user-info-form__modal-buttons">
+        <div className="modal__bottom-buttons">
           <Button
             type="button"
             variant="secondary"
