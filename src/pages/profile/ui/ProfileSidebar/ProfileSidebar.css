@@ -1,22 +1,71 @@
 .profile-sidebar {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 240px;
+  height: fit-content;
+  position: sticky;
+  top: 24px
 }
 
 .logout-button {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-    padding: 16px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 16px;
 }
 
 .logout-button:hover {
-    opacity: .8;
+  opacity: .8;
 }
 
 .profile-sidebar__created {
-    margin-top: -8px;
-    margin-bottom: 24px;
+  margin-top: -8px;
+  margin-bottom: 24px;
+}
+
+
+.profile-sidebar__nav-item {
+  display: flex;
+  align-items: center;
+  padding: 14px 16px 16px 16px;
+  border-left: 2px solid var(--color-background);
+  gap: 12px;
+  transition: all var(--transition-fast);
+}
+
+.profile-sidebar__nav-item .text {
+  transition: all var(--transition-fast);
+}
+
+.profile-sidebar__nav-item::before {
+  content: '';
+  width: 22px;
+  height: 22px;
+  background-color: var(--color-secondary);
+  transition: all var(--transition-fast);
+}
+
+.profile-sidebar__nav-item.orders::before {
+  mask: url('/icons/bag.svg') center / contain no-repeat;
+  -webkit-mask: url('/icons/bag.svg') center / contain no-repeat;
+}
+
+.profile-sidebar__nav-item.info::before {
+  mask: url('/icons/profile.svg') center / contain no-repeat;
+  -webkit-mask: url('/icons/profile.svg') center / contain no-repeat;
+}
+
+.profile-sidebar__nav-item:hover {
+  background-color: var(--color-dark);
+  border-color: var(--color-accent);
+  cursor: pointer;
+}
+
+.profile-sidebar__nav-item:hover .text {
+  color: var(--color-accent);
+}
+
+.profile-sidebar__nav-item:hover::before {
+  background-color: var(--color-accent);
 }

@@ -2,6 +2,7 @@
     margin-top: 40px;
     display: flex;
     gap: 64px;
+    position: relative;
 }
 
 .profile-page__info {
