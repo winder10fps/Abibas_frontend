@@ -1,4 +1,4 @@
-import { Button, Input, Modal, Text } from "@/shared/ui"
+import { Button, Input, NotifModal, Text } from "@/shared/ui"
 import './ChangeUserInfoForm.css'
 import { validateChangeUserInfoForm, type ChangeUserInfoErrors } from "../model/validateChangeUserInfoForm"
 import { useState, type SubmitEvent } from "react"
@@ -170,22 +170,11 @@ export const ChangeUserInfoForm = () => {
                     Изменения вступят в силу только для следующих заказов.
                 </Text>
             </div>
-            <Modal
-                title="Уведомление"
-                subtitle={modalState.message}
+            <NotifModal
+                message={modalState.message}
                 isOpen={modalState.isOpen}
                 onClose={handleModalClose}
-            >
-                <div className="modal__bottom-buttons">
-                    <Button
-                        type="button"
-                        variant="primary"
-                        onClick={handleModalClose}
-                    >
-                        ОК
-                    </Button>
-                </div>
-            </Modal>
+            />
         </form>
     )
 }
