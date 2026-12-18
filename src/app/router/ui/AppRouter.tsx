@@ -17,6 +17,7 @@ import { AboutPage } from "@/pages/about";
 import { ApproachPage } from "@/pages/approach";
 import { SizesPage } from "@/pages/sizes";
 import { CartPage } from "@/pages/cart";
+import { OrderPage } from "@/pages/order/Index";
 
 
 const router = createBrowserRouter([
@@ -82,6 +83,10 @@ const router = createBrowserRouter([
           {
             path: ROUTES.CART,
             element: <CartPage />
+          },
+          {
+            path: ROUTES.ORDER,
+            element: <OrderPage />
           }
         ]
       },

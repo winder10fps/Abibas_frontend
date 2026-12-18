@@ -29,6 +29,7 @@ export const useCart = () => {
         if (!isCancelled) {
           if (isAxiosError(httpError))
             if (httpError.status === 404) {
+              setCart({ cartItems: [] })
               return
             }
             else {

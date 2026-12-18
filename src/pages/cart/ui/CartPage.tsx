@@ -2,18 +2,22 @@ import { CartProductTable, useCart } from "@/entities/cart"
 import { CustomLink, Text } from "@/shared/ui"
 import './CartPage.css'
 import { ROUTES } from "@/shared/constans"
-import { CartOrder } from "@/widgets/cart-order"
 import { DELIVERY_PRICE } from "@/shared/constans/delivery"
+import { Checkout } from "@/widgets/checkout"
+import { useNavigate } from "react-router-dom"
 
 export const CartPage = () => {
   const {
     cart,
     removeCartItem,
     cartLength,
-    cartAmount,
     chengeCartItem,
     isFreeDelivery
   } = useCart()
+
+  const navigate = useNavigate()
+
+  if (!cart) return <h4 className="page">Загрузка...</h4>
 
   return (
     <div className="cart-page page">
@@ -47,9 +51,11 @@ export const CartPage = () => {
             </Text>
           </div>
         </div>
-        <CartOrder
-          cartLength={cartLength}
-          cartAmount={cartAmount}
+
+        <Checkout
+          cart={cart}
+          showProducts
+          onCheckout={() => navigate(ROUTES.ORDER)}
           deliveryPrice={isFreeDelivery ? 0 : DELIVERY_PRICE}
         />
       </div>

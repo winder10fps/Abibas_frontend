@@ -1,7 +1,9 @@
 import './SepparatorLine.css'
 
-export const SepparatorLine = () => {
-    return (
-        <div className="sepparator-line" />
-    )
+export const SepparatorLine = ({
+  className = ''
+}: { className?: string }) => {
+  return (
+    <div className={`sepparator-line ${className}`} />
+  )
 }
