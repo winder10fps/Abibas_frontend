@@ -8,6 +8,10 @@ export type FieldType =
   | 'mmyy'
   | 'cvv'
   | 'checkbox'
+  | 'city'
+  | 'region'
+  | 'numberAndLetters'
+  | 'number'
 
 export const validateField = (
   type: FieldType,
@@ -22,6 +26,18 @@ export const validateField = (
   const trimmed = strValue.trim()
 
   switch (type) {
+    case 'region': {
+      if (!trimmed) return 'Введите регион'
+      if (trimmed.length < 2) return 'Название региона слишком короткое'
+      return undefined
+    }
+
+    case 'city': {
+      if (!trimmed) return 'Введите город'
+      if (trimmed.length < 2) return 'Название города слишком короткое'
+      return undefined
+    }
+
     case 'email': {
       if (!trimmed) return 'Введите логин'
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
@@ -75,28 +91,45 @@ export const validateField = (
 
     case 'mmyy': {
       if (!trimmed) return 'Укажите срок действия'
+
       const match = trimmed.match(/^(0[1-9]|1[0-2])\/(\d{2})$/)
+
       if (!match) {
-        return 'Формат ММ/ГГ (например, 09/28)'
+        return 'Неверный формат даты'
       }
 
-      const month = Number(match)
-      const year = 2000 + Number(match)
+      const month = Number(match[1])
+      const year = 2000 + Number(match[2])
+
       const now = new Date()
       const currentYear = now.getFullYear()
       const currentMonth = now.getMonth() + 1
 
-      if (year < currentYear || (year === currentYear && month < currentMonth)) {
+      if (
+        year < currentYear ||
+        (year === currentYear && month < currentMonth)
+      ) {
         return 'Срок действия карты истёк'
+      }
+
+      return undefined
+    }
+
+    case 'number': {
+      if (!trimmed) return 'Поле не может быть пустым'
+      if (!/^\d+$/.test(trimmed)) {
+        return 'Поле должно содержать только цифры'
       }
       return undefined
     }
 
-    case 'cvv': {
-      if (!trimmed) return 'Введите CVV'
-      if (!/^\d{3}$/.test(trimmed)) {
-        return 'CVV должен состоять из 3 цифр'
+    case 'numberAndLetters': {
+      if (!trimmed) return 'Поле не может быть пустым'
+
+      if (!/^\d+[А-Яа-яA-Za-z]?(?:\/\d+[А-Яа-яA-Za-z]?)?$/.test(trimmed)) {
+        return 'Поле может содержать только цифры и буквы'
       }
+
       return undefined
     }
 

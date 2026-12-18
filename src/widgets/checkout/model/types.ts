@@ -7,7 +7,7 @@ export type CheckoutDelivery = {
   price: number
 }
 
-export type Checkout = {
+export type CheckoutType = {
   cartItems: CartItem[]
   cartTotalPrice: number
   deliveryTypes: CheckoutDelivery[]

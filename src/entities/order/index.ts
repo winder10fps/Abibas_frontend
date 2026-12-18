@@ -1,3 +1,5 @@
 export { type Order } from './model/types'
 export { OrderCard } from './ui/OrderCard/OrderCard'
 export { useOrder } from './model/useOrder'
+export { OrderForm } from './ui/OrderForm/OrderForm'
+export { validateOrderForm } from './model/validateOrderForm'

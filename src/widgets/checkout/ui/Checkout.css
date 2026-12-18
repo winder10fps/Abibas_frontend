@@ -1,5 +1,5 @@
 .checkout-wrapper {
-  width: 30%;
+  min-width: 490px;
   position: sticky;
   top: 24px;
 }
@@ -29,20 +29,19 @@
   justify-content: center;
   gap: 16px;
   align-items: center;
-  max-width: 490px;
 }
 
 .checkout-cards {
   overflow-y: auto;
-  max-height: 500px;
+  max-height: 424px;
 }
 
 .checkout-product {
   display: flex;
   align-items: center;
   gap: 12px;
-  width: 424px;
-  padding: 24px 0;
+  width: 100%;
+  padding: 24px 24px 24px 0;
   border-top: var(--border-secondary)
 }
 
@@ -54,4 +53,8 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+.checout-product__text h5 {
+  text-transform: none;
 }

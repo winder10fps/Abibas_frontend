@@ -3,20 +3,22 @@ import './Checkout.css'
 import { DELIVERY_PRICE } from "@/shared/constans/delivery"
 import { useCheckout } from "../model/useCheckout"
 import type { Cart } from "@/entities/cart"
+import { useNavigate } from "react-router-dom"
+import { ROUTES } from "@/shared/constans"
 
 type CheckoutProps = {
   cart: Cart
-  onCheckout: () => void
   deliveryPrice?: number
-  showProducts?: boolean
+  showProducts?: boolean,
+  isSubmitting: boolean
 }
 
 
 export const Checkout = ({
   cart,
-  onCheckout,
   deliveryPrice = 0,
-  showProducts = false
+  showProducts = false,
+  isSubmitting
 }: CheckoutProps) => {
   const {
     checkout,
@@ -24,6 +26,8 @@ export const Checkout = ({
     cartTotal,
     isLoading
   } = useCheckout(cart)
+
+  const navigate = useNavigate()
 
   if (isLoading && !checkout) return
 
@@ -90,14 +94,26 @@ export const Checkout = ({
           <h3>{(cartTotal + deliveryPrice).toLocaleString()} ₽</h3>
         </div>
 
-        <Button
-          type="button"
-          variant="primary"
-          onClick={onCheckout}
-          disabled={cartLength < 1}
-        >
-          ОФОРМИТЬ ЗАКАЗ →
-        </Button>
+        {showProducts ?
+          <Button
+            type="submit"
+            variant="primary"
+            form='order-form'
+            disabled={isSubmitting}
+          >
+            ОФОРМИТЬ ЗАКАЗ →
+          </Button>
+          :
+          <Button
+            type="button"
+            variant="primary"
+            disabled={cartLength < 1}
+            onClick={() => navigate(ROUTES.ORDER)}
+          >
+            ОФОРМЛЕНИЕ ЗАКАЗА →
+          </Button>
+        }
+
         <div className="checkout__security">
           <img src="/icons/lock.svg" alt="" />
           <Text color="foreground" size="mini">

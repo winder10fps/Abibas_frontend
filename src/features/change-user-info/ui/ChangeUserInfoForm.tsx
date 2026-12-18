@@ -56,6 +56,7 @@ export const ChangeUserInfoForm = () => {
 
         if (shouldLogout) logout()
     }
+  
 
     const handleChangeUserInfoFormSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
         e.preventDefault()

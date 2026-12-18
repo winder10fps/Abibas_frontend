@@ -20,6 +20,18 @@ export type OrderPayment = {
 export type OrderStatus = 'InProgress' | 'Delivered'
 
 
+export type OrderUserInfo = {
+  region: string
+  city: string
+  street: string
+  streetNumber: string
+  apartmentNumber: string
+  delivery: string
+  creditCardNumber: string
+  cardExpired: string
+  cvv: string
+}
+
 export type Order = {
   id: number
   userItemId: number

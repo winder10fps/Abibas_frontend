@@ -13,7 +13,8 @@ export const Button = ({
   variant,
   type,
   disabled,
-  onClick
+  onClick,
+  form
 }: ButtonProps) => {
   const styles = [
     'button',
@@ -27,6 +28,7 @@ export const Button = ({
       className={styles}
       type={type}
       disabled={disabled}
+      form={form}
       onClick={onClick}
     >
       {children}

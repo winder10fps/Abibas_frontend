@@ -1,9 +1,9 @@
 import { api } from "@/shared/api"
-import type { Checkout } from "../model/types"
+import type { CheckoutType } from "../model/types"
 
 type CheckoutResponse = {
   message: string
-  summary: Checkout
+  summary: CheckoutType
 }
 
 export const getCheckout = async (): Promise<CheckoutResponse> => {

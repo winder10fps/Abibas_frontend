@@ -1,5 +1,6 @@
 import { Button } from "../Button/Button"
 import { Modal } from "../Modal/Modal"
+import './NotifMolad.css'
 
 type NotifMoladProps = {
   message: string,
@@ -18,6 +19,7 @@ export const NotifModal = ({
       subtitle={message}
       isOpen={isOpen}
       onClose={onClose}
+      className='notif-modal'
     >
       <div className="modal__bottom-buttons">
         <Button

@@ -8,6 +8,7 @@ type ModalProps = {
   isOpen: boolean,
   onClose: () => void
   children?: ReactNode,
+  className?: string
 }
 
 export const Modal = ({
@@ -16,6 +17,7 @@ export const Modal = ({
   children,
   isOpen,
   onClose,
+  className = ''
 }: ModalProps) => {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -37,7 +39,10 @@ export const Modal = ({
 
   return (
     <div className="modal-overlay" onClick={onClose}>
-      <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+      <div
+        className={`modal-content ${className}`}
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="modal-header">
           <h4>{title}</h4>
           <Text color="foreground">{subtitle}</Text>

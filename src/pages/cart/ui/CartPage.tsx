@@ -4,7 +4,6 @@ import './CartPage.css'
 import { ROUTES } from "@/shared/constans"
 import { DELIVERY_PRICE } from "@/shared/constans/delivery"
 import { Checkout } from "@/widgets/checkout"
-import { useNavigate } from "react-router-dom"
 
 export const CartPage = () => {
   const {
@@ -14,8 +13,6 @@ export const CartPage = () => {
     chengeCartItem,
     isFreeDelivery
   } = useCart()
-
-  const navigate = useNavigate()
 
   if (!cart) return <h4 className="page">Загрузка...</h4>
 
@@ -54,8 +51,6 @@ export const CartPage = () => {
 
         <Checkout
           cart={cart}
-          showProducts
-          onCheckout={() => navigate(ROUTES.ORDER)}
           deliveryPrice={isFreeDelivery ? 0 : DELIVERY_PRICE}
         />
       </div>

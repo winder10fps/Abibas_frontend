@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react"
-import type { Checkout } from "./types"
+import type { CheckoutType } from "./types"
 import { getCheckout } from "../api/getCheckout"
 import { isAxiosError } from "axios"
 import type { Cart } from "@/entities/cart"
 
-export const useCheckout = (cart: Cart) => {
-  const [checkout, setCheckout] = useState<Checkout | null>(null)
+export const useCheckout = (cart: Cart | null) => {
+  const [checkout, setCheckout] = useState<CheckoutType | null>(null)
   const [isLoading, setIsLoading] = useState(false)
   const [isErrored, setIsErrored] = useState(false)
 
